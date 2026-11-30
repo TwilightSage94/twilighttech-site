@@ -486,6 +486,9 @@ test('Help Desk Shift Preview (/enter/sim/) stays deterministic, bounded, and wi
   assert.match(sim, /169\.254\.48\.19/);
   assert.match(sim, /ping 8\.8\.8\.8/);
   assert.match(sim, /Event ID 4740/);
+  assert.match(sim, /PBQ \/\/ Live Command Prompt/);
+  assert.match(sim, /PBQ \/\/ Multi-Select Action Plan/);
+  assert.match(sim, /PBQ \/\/ Ticket Close Note/);
   assert.match(sim, /not an accredited qualification/i);
   assert.match(sim, /\/assets\/lead-magnet-capture\.js/);
   assert.match(sim, /lane:\s*'breakroom'/);
