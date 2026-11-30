@@ -136,12 +136,12 @@
         }
 
         if (turnstileUnavailable) {
-          reveal(false, 'Download unlocked below. Automated email signup is temporarily unavailable — reach james@twilighttech.io anytime.');
+          reveal(false, options.unavailableNotice || 'Download unlocked below. Automated email signup is temporarily unavailable — reach james@twilighttech.io anytime.');
           return;
         }
 
         button.disabled = true;
-        button.textContent = 'Sending…';
+        button.textContent = options.sendingText || 'Sending…';
 
         var detail = typeof options.getDetail === 'function' ? options.getDetail() : '';
         var utmSummary = [
@@ -151,19 +151,22 @@
           detail
         ].filter(Boolean).join(' | ');
 
+        var label = options.guideLabel || 'Guide download';
         var payload = {
-          lane: 'guides',
+          lane: options.lane || 'guides',
           name: '',
           email: email,
-          need: (options.guideLabel || 'Guide download') + (utmSummary ? ' (' + utmSummary + ')' : ''),
-          urgency: 'Guide download',
-          summary: (options.guideLabel || 'Guide download') + ' requested from ' + window.location.pathname + (utmSummary ? ' — ' + utmSummary : ''),
-          next_step: 'Deliver guide download link and optional future Enter-track guide drop notice.',
-          safety_note: 'Public guide download request; no sensitive client files requested.',
+          need: label + (utmSummary ? ' (' + utmSummary + ')' : ''),
+          urgency: options.urgency || 'Guide download',
+          summary: label + ' requested from ' + window.location.pathname + (utmSummary ? ' — ' + utmSummary : ''),
+          next_step: options.nextStep || 'Deliver guide download link and optional future Enter-track guide drop notice.',
+          safety_note: options.safetyNote || 'Public guide download request; no sensitive client files requested.',
           page: window.location.pathname,
           hp: hp,
           turnstile_token: turnstileToken
         };
+
+        var fallbackNotice = options.fallbackNotice || 'Download unlocked below. We could not confirm email signup receipt right now.';
 
         fetch(ENDPOINT, {
           method: 'POST',
@@ -179,13 +182,13 @@
           .then(function (res) {
             var recorded = Boolean(res.statusOk && res.body && res.body.ok && (res.body.lead_saved || res.body.email_sent));
             if (recorded) {
-              reveal(true, '');
+              reveal(true, options.successNotice || '');
             } else {
-              reveal(false, 'Download unlocked below. We could not confirm email signup receipt right now.');
+              reveal(false, fallbackNotice);
             }
           })
           .catch(function () {
-            reveal(false, 'Download unlocked below. We could not confirm email signup receipt right now.');
+            reveal(false, fallbackNotice);
           })
           .finally(function () {
             if (window.turnstile && turnstileWidget !== null) {

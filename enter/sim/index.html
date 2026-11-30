@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help Desk Shift Preview | Twilight Role Labs — Enter Technology</title>
+<meta name="description" content="Work three realistic Level 1 help desk tickets—APIPA Wi-Fi, DNS failure, and AD lockouts—with instant deterministic feedback and zero sign-up required.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://twilighttech.io/enter/sim/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://twilighttech.io/enter/sim/">
+<meta property="og:title" content="Help Desk Shift Preview | Twilight Role Labs">
+<meta property="og:description" content="Practice the job before you get the job. Work 3 realistic Level 1 IT tickets—triage, diagnostics, safe next action, and user handoff.">
+<meta property="og:image" content="https://twilighttech.io/roadmap/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Help Desk Shift Preview | Twilight Role Labs">
+<meta name="twitter:description" content="Work 3 deterministic Level 1 help desk tickets: APIPA, DNS vs. Gateway, and AD Lockout triage.">
+<meta name="twitter:image" content="https://twilighttech.io/roadmap/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;family=Orbitron:wght@600;700;800;900&amp;family=Rajdhani:wght@400;500;600;700&amp;family=Share+Tech+Mono&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/logos/tt-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script defer data-domain="twilighttech.io" src="https://plausible.io/js/pa-c0LpTwqFVP1lceRI6RQ_N.js"></script>
+<style>
+:root{
+  --br-navy:#0B1220;
+  --br-panel:#0F1830;
+  --br-panel-alt:#131E3A;
+  --br-border:#1C2947;
+  --br-orange:#F97316;
+  --br-blue:#2563EB;
+  --br-green:#10B981;
+  --br-amber:#F59E0B;
+  --br-red:#EF4444;
+  --br-text:#E5E7EB;
+  --br-muted:#8EA0BF;
+  --br-display:'Space Grotesk', var(--display), sans-serif;
+  --br-body:'Inter', system-ui, -apple-system, sans-serif;
+  --br-mono:'JetBrains Mono', var(--mono), monospace;
+}
+.sim-page{padding:7.2rem 0 5.5rem;background:radial-gradient(circle at 14% 12%,rgba(249,115,22,.09),transparent 28%),radial-gradient(circle at 86% 24%,rgba(37,99,235,.09),transparent 30%)}
+.sim-wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.sim-crumb{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.1rem;color:var(--br-muted);font:600 .72rem var(--br-mono);letter-spacing:1.2px;text-transform:uppercase}
+.sim-crumb a{color:var(--br-orange)}
+.sim-header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:1.5rem;align-items:end;margin-bottom:1.8rem}
+.sim-kicker{color:var(--br-orange);font:700 .72rem var(--br-mono);letter-spacing:1.8px;text-transform:uppercase;margin-bottom:.65rem}
+.sim-title{font-family:var(--br-display);font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.04;letter-spacing:-.03em;color:#fff;margin:0}
+.sim-title span{color:var(--br-orange)}
+.sim-lead{margin:.9rem 0 0;color:var(--br-muted);font-family:var(--br-body);font-size:1rem;line-height:1.68;max-width:650px}
+.sim-status-card{background:var(--br-panel);border:1px solid var(--br-border);border-radius:12px;padding:1rem 1.15rem;font-family:var(--br-body)}
+.sim-status-row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;font-size:.82rem;color:var(--br-muted);padding:.32rem 0}
+.sim-status-row strong{color:#fff;font-family:var(--br-mono);font-size:.78rem}
+.sim-status-row .pill-live{color:var(--br-green);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);padding:.16rem .55rem;border-radius:999px;font:700 .68rem var(--br-mono);letter-spacing:.8px;text-transform:uppercase}
+
+.sim-shell{background:var(--br-navy);border:1px solid var(--br-border);border-radius:16px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.48);font-family:var(--br-body);color:var(--br-text)}
+.sim-topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.35rem;background:var(--br-panel);border-bottom:1px solid var(--br-border)}
+.sim-tabs{display:flex;flex-wrap:wrap;gap:.55rem}
+.sim-tab{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .85rem;border-radius:8px;border:1px solid var(--br-border);background:rgba(11,18,32,.75);color:var(--br-muted);font:600 .76rem var(--br-mono);cursor:pointer;transition:border-color .16s,color .16s,background .16s}
+.sim-tab:hover{border-color:rgba(249,115,22,.55);color:#fff}
+.sim-tab.active{background:rgba(249,115,22,.14);border-color:var(--br-orange);color:#fff}
+.sim-tab.done{border-color:rgba(16,185,129,.45);color:var(--br-text)}
+.sim-tab .dot{width:8px;height:8px;border-radius:50%;background:var(--br-border)}
+.sim-tab.active .dot{background:var(--br-orange);box-shadow:0 0 8px var(--br-orange)}
+.sim-tab.done .dot{background:var(--br-green)}
+.sim-score-pill{font:700 .78rem var(--br-mono);color:var(--br-amber);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.32);padding:.42rem .75rem;border-radius:8px}
+
+.sim-progress-track{height:4px;background:var(--br-border);width:100%}
+.sim-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--br-orange),var(--br-amber));transition:width .28s ease}
+
+.sim-workspace{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0}
+.sim-ticket-pane{padding:1.5rem;border-right:1px solid var(--br-border);background:linear-gradient(180deg,rgba(15,24,48,.55),rgba(11,18,32,.9))}
+.sim-action-pane{padding:1.5rem;background:var(--br-navy);display:flex;flex-direction:column}
+
+.ticket-meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.85rem}
+.ticket-id{font:700 .72rem var(--br-mono);color:var(--br-orange);background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35);padding:.22rem .55rem;border-radius:6px;letter-spacing:.6px}
+.ticket-tag{font:600 .7rem var(--br-mono);color:#93C5FD;background:rgba(37,99,235,.14);border:1px solid rgba(37,99,235,.35);padding:.22rem .55rem;border-radius:6px}
+.ticket-sla{font:600 .7rem var(--br-mono);color:var(--br-amber);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);padding:.22rem .55rem;border-radius:6px}
+.ticket-subject{font-family:var(--br-display);font-size:1.35rem;line-height:1.25;color:#fff;margin:0 0 .85rem}
+.reporter-box{background:var(--br-panel);border:1px solid var(--br-border);border-radius:10px;padding:1rem;margin-bottom:1rem}
+.reporter-head{display:flex;justify-content:space-between;gap:.75rem;font-size:.78rem;color:var(--br-muted);margin-bottom:.45rem}
+.reporter-head strong{color:#fff}
+.reporter-quote{margin:0;color:var(--br-text);font-size:.93rem;line-height:1.6}
+
+.clue-list{list-style:none;margin:0 0 1.1rem;padding:0;display:grid;gap:.45rem}
+.clue-list li{font-size:.83rem;color:var(--br-muted);background:rgba(15,24,48,.7);border:1px solid rgba(28,41,71,.8);border-radius:8px;padding:.52rem .75rem;display:flex;gap:.55rem;align-items:flex-start}
+.clue-list li::before{content:"▸";color:var(--br-orange);font-family:var(--br-mono);flex-shrink:0}
+
+.term-box{background:#060A14;border:1px solid var(--br-border);border-radius:10px;overflow:hidden}
+.term-head{display:flex;justify-content:space-between;align-items:center;padding:.5rem .8rem;background:var(--br-panel-alt);border-bottom:1px solid var(--br-border);font:600 .68rem var(--br-mono);color:var(--br-muted);letter-spacing:.7px;text-transform:uppercase}
+.term-body{margin:0;padding:.85rem .9rem;font:400 .78rem/1.55 var(--br-mono);color:#A7F3D0;white-space:pre-wrap;min-height:112px}
+.term-body .muted{color:#64748B}
+
+.stage-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:1.2rem}
+.stage-pill{padding:.45rem .5rem;border-radius:7px;border:1px solid var(--br-border);background:var(--br-panel);text-align:center;font:600 .68rem var(--br-mono);color:var(--br-muted);letter-spacing:.4px}
+.stage-pill.current{border-color:var(--br-orange);background:rgba(249,115,22,.14);color:#fff}
+.stage-pill.done{border-color:rgba(16,185,129,.45);color:var(--br-green);background:rgba(16,185,129,.08)}
+
+.prompt-kicker{font:700 .7rem var(--br-mono);color:var(--br-orange);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:.4rem}
+.prompt-title{font-family:var(--br-display);font-size:1.18rem;line-height:1.3;color:#fff;margin:0 0 1rem}
+.choice-list{display:grid;gap:.7rem}
+.choice-btn{width:100%;text-align:left;padding:.95rem 1rem;border-radius:10px;border:1px solid var(--br-border);background:var(--br-panel);color:var(--br-text);font-family:var(--br-body);font-size:.9rem;line-height:1.5;cursor:pointer;transition:border-color .16s,background .16s,transform .1s;display:grid;grid-template-columns:26px 1fr;gap:.75rem;align-items:start}
+.choice-btn:hover:not(:disabled){border-color:var(--br-orange);background:var(--br-panel-alt)}
+.choice-btn:disabled{cursor:default}
+.choice-key{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;border:1px solid var(--br-border);font:700 .74rem var(--br-mono);color:var(--br-muted);background:var(--br-navy)}
+.choice-btn.is-correct{border-color:var(--br-green);background:rgba(16,185,129,.12)}
+.choice-btn.is-correct .choice-key{border-color:var(--br-green);color:var(--br-green);background:rgba(16,185,129,.16)}
+.choice-btn.is-wrong{border-color:var(--br-red);background:rgba(239,68,68,.1)}
+.choice-btn.is-wrong .choice-key{border-color:var(--br-red);color:#FCA5A5;background:rgba(239,68,68,.16)}
+
+.feedback-box{margin-top:1rem;padding:1rem 1.05rem;border-radius:10px;border:1px solid var(--br-border);background:var(--br-panel);display:none}
+.feedback-box.show{display:block}
+.feedback-box.good{border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.09)}
+.feedback-box.warn{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.09)}
+.feedback-head{font:700 .76rem var(--br-mono);letter-spacing:.9px;text-transform:uppercase;margin-bottom:.35rem}
+.feedback-box.good .feedback-head{color:var(--br-green)}
+.feedback-box.warn .feedback-head{color:var(--br-amber)}
+.feedback-body{margin:0;color:var(--br-text);font-size:.88rem;line-height:1.58}
+
+.action-footer{margin-top:auto;padding-top:1.2rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+.btn-sim{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.72rem 1.2rem;border-radius:8px;border:1px solid var(--br-orange);background:var(--br-orange);color:#0B1220;font:700 .84rem var(--br-display);letter-spacing:.3px;cursor:pointer;transition:filter .16s,opacity .16s}
+.btn-sim:hover:not(:disabled){filter:brightness(1.08)}
+.btn-sim:disabled{opacity:.4;cursor:not-allowed}
+.btn-sim-ghost{background:transparent;border-color:var(--br-border);color:var(--br-text)}
+.btn-sim-ghost:hover:not(:disabled){border-color:var(--br-orange);color:#fff}
+
+/* End-of-Shift Scorecard */
+.sim-summary{display:none;padding:1.8rem 1.5rem 2rem;background:var(--br-navy)}
+.sim-summary.show{display:block}
+.summary-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;padding-bottom:1.4rem;border-bottom:1px solid var(--br-border)}
+.summary-kicker{font:700 .72rem var(--br-mono);color:var(--br-green);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.45rem}
+.summary-title{font-family:var(--br-display);font-size:clamp(1.5rem,3vw,2.15rem);color:#fff;margin:0 0 .5rem}
+.summary-sub{margin:0;color:var(--br-muted);font-size:.94rem;line-height:1.6;max-width:620px}
+.summary-score-ring{min-width:140px;text-align:center;padding:1rem 1.2rem;border-radius:12px;border:1px solid rgba(249,115,22,.45);background:rgba(249,115,22,.1)}
+.summary-score-ring strong{display:block;font-family:var(--br-display);font-size:2.1rem;line-height:1;color:#fff}
+.summary-score-ring span{display:block;margin-top:.35rem;font:600 .7rem var(--br-mono);color:var(--br-orange);text-transform:uppercase;letter-spacing:1px}
+
+.competency-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin:1.4rem 0}
+.comp-card{background:var(--br-panel);border:1px solid var(--br-border);border-radius:10px;padding:.95rem}
+.comp-card span{display:block;font:600 .68rem var(--br-mono);color:var(--br-muted);text-transform:uppercase;letter-spacing:.8px}
+.comp-card strong{display:block;margin:.35rem 0 .55rem;font:700 1.15rem var(--br-display);color:#fff}
+.comp-bar{height:6px;border-radius:999px;background:var(--br-border);overflow:hidden}
+.comp-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--br-blue),var(--br-green));border-radius:999px}
+
+.sim-boundary{margin:1.2rem 0 1.6rem;padding:.95rem 1.05rem;border-radius:10px;border-left:3px solid var(--br-amber);background:rgba(245,158,11,.08);color:var(--br-muted);font-size:.82rem;line-height:1.58}
+.sim-boundary strong{color:#fff}
+
+.waitlist-card{background:linear-gradient(135deg,rgba(15,24,48,.96),rgba(19,30,58,.96));border:1px solid rgba(249,115,22,.42);border-radius:14px;padding:1.4rem;margin-bottom:1.6rem}
+.waitlist-card h3{font-family:var(--br-display);font-size:1.25rem;color:#fff;margin:0 0 .45rem}
+.waitlist-card p{margin:0 0 1rem;color:var(--br-muted);font-size:.9rem;line-height:1.6}
+.waitlist-form{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.waitlist-form input[type="email"]{flex:1 1 250px;padding:.76rem .95rem;border-radius:8px;border:1px solid var(--br-border);background:var(--br-navy);color:#fff;font:500 .92rem var(--br-body)}
+.waitlist-form input[type="email"]:focus{outline:none;border-color:var(--br-orange)}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.rm-status{margin-top:.7rem;font-size:.84rem;color:var(--br-muted);min-height:1.1em}
+.rm-status.error{color:#FCA5A5}
+.rm-deliver{display:none;margin-top:.85rem;padding:.9rem 1rem;border-radius:10px;border:1px solid rgba(16,185,129,.45);background:rgba(16,185,129,.1);color:#D1FAE5;font-size:.88rem;line-height:1.55}
+.rm-deliver.show{display:block}
+
+.next-resources-title{font:700 .74rem var(--br-mono);color:var(--br-orange);letter-spacing:1.4px;text-transform:uppercase;margin:0 0 .85rem}
+.freebie-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem}
+.freebie-card{background:var(--br-panel);border:1px solid var(--br-border);border-radius:12px;padding:1.05rem;display:flex;flex-direction:column;transition:border-color .16s}
+.freebie-card:hover{border-color:var(--br-orange)}
+.freebie-card .f-tag{font:700 .66rem var(--br-mono);color:var(--br-green);text-transform:uppercase;letter-spacing:1px}
+.freebie-card.discord .f-tag{color:#93C5FD}
+.freebie-card h4{font-family:var(--br-display);font-size:1rem;color:#fff;margin:.55rem 0 .4rem;line-height:1.28}
+.freebie-card p{margin:0 0 1rem;color:var(--br-muted);font-size:.82rem;line-height:1.52}
+.freebie-card a{margin-top:auto;font:700 .74rem var(--br-mono);color:var(--br-orange);text-transform:uppercase;letter-spacing:.9px}
+
+.sim-below-strip{margin-top:1.75rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.strip-card{background:var(--br-panel);border:1px solid var(--br-border);border-radius:12px;padding:1.1rem 1.2rem;font-family:var(--br-body)}
+.strip-card span{font:700 .68rem var(--br-mono);color:var(--br-orange);text-transform:uppercase;letter-spacing:1.1px}
+.strip-card h3{font-family:var(--br-display);font-size:1rem;color:#fff;margin:.45rem 0 .35rem}
+.strip-card p{margin:0;color:var(--br-muted);font-size:.84rem;line-height:1.55}
+.strip-card a{display:inline-block;margin-top:.7rem;font:700 .72rem var(--br-mono);color:#93C5FD;text-transform:uppercase;letter-spacing:.8px}
+
+@media(max-width:960px){
+  .sim-header,.sim-workspace{grid-template-columns:1fr}
+  .sim-ticket-pane{border-right:0;border-bottom:1px solid var(--br-border)}
+  .competency-grid,.freebie-grid{grid-template-columns:repeat(2,1fr)}
+  .sim-below-strip{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .sim-page{padding:6.4rem 0 4.5rem}
+  .stage-pills{grid-template-columns:repeat(2,1fr)}
+  .summary-hero{grid-template-columns:1fr}
+  .competency-grid,.freebie-grid{grid-template-columns:1fr}
+  .action-footer .btn-sim{width:100%}
+}
+</style>
+</head>
+<body class="stage-enter">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<canvas id="global-particles"></canvas>
+
+<nav aria-label="Primary">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo" aria-label="Twilight Technology home"><img class="nav-mark" src="/assets/logos/tt-mark.svg" alt="">TWILIGHT<span class="sl">//</span>TECH</a>
+    <div class="nav-links">
+      <a href="/enter/" class="active" aria-current="page">Enter</a>
+      <a href="/services/">Sustain</a>
+      <a href="/further/">Further</a>
+      <a href="/labs/">Labs</a>
+      <a href="/#contact" class="nav-cta">Contact</a>
+    </div>
+    <button class="mob-tog" type="button" aria-label="Open menu">&#9776;</button>
+  </div>
+</nav>
+
+<main class="shell" id="main-content" tabindex="-1">
+  <section class="sim-page">
+    <div class="sim-wrap">
+      <div class="sim-crumb"><a href="/enter/">← Enter Technology</a> <span>/</span> <span>Help Desk Shift Preview</span></div>
+
+      <header class="sim-header">
+        <div>
+          <div class="sim-kicker">Twilight Role Labs // Interactive Preview</div>
+          <h1 class="sim-title">Work a 3-ticket <span>Help Desk shift.</span></h1>
+          <p class="sim-lead">Practice the job before you get the job. Triage priority, run read-only diagnostics, pick the safest next action, and write a clean user update across three real Level 1 scenarios—no account required.</p>
+        </div>
+        <aside class="sim-status-card" aria-label="Preview environment details">
+          <div class="sim-status-row"><span>Role track</span><strong>L1 IT Support Desk</strong></div>
+          <div class="sim-status-row"><span>Mode</span><span class="pill-live">3-Ticket Preview</span></div>
+          <div class="sim-status-row"><span>Scoring engine</span><strong>Deterministic rules</strong></div>
+          <div class="sim-status-row"><span>Full 30-ticket lab</span><strong>In development</strong></div>
+        </aside>
+      </header>
+
+      <div class="sim-shell" id="sim-app">
+        <div class="sim-topbar">
+          <div class="sim-tabs" role="tablist" aria-label="Shift tickets" id="sim-tabs"></div>
+          <div class="sim-score-pill" id="sim-score-pill">Score: 0 / 12</div>
+        </div>
+        <div class="sim-progress-track" aria-hidden="true"><div class="sim-progress-fill" id="sim-progress-fill"></div></div>
+
+        <div class="sim-workspace" id="sim-workspace">
+          <div class="sim-ticket-pane">
+            <div class="ticket-meta" id="ticket-meta"></div>
+            <h2 class="ticket-subject" id="ticket-subject"></h2>
+            <div class="reporter-box">
+              <div class="reporter-head"><strong id="ticket-reporter"></strong><span id="ticket-dept"></span></div>
+              <p class="reporter-quote" id="ticket-quote"></p>
+            </div>
+            <ul class="clue-list" id="ticket-clues"></ul>
+            <div class="term-box">
+              <div class="term-head"><span>Simulated Diagnostic Console</span><span id="term-host">WORKSTATION</span></div>
+              <pre class="term-body" id="term-output"></pre>
+            </div>
+          </div>
+
+          <div class="sim-action-pane">
+            <div class="stage-pills" id="stage-pills"></div>
+            <div class="prompt-kicker" id="prompt-kicker"></div>
+            <h3 class="prompt-title" id="prompt-title"></h3>
+            <div class="choice-list" id="choice-list"></div>
+            <div class="feedback-box" id="feedback-box" role="status" aria-live="polite">
+              <div class="feedback-head" id="feedback-head"></div>
+              <p class="feedback-body" id="feedback-body"></p>
+            </div>
+            <div class="action-footer">
+              <button type="button" class="btn-sim btn-sim-ghost" id="btn-reset-shift">Restart shift</button>
+              <button type="button" class="btn-sim" id="btn-next" disabled>Next step →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-summary" id="sim-summary">
+          <div class="summary-hero">
+            <div>
+              <div class="summary-kicker">Shift Complete // Reviewable Breakdown</div>
+              <h2 class="summary-title" id="summary-headline">Solid Level 1 shift.</h2>
+              <p class="summary-sub" id="summary-sub">Here is how your decisions landed across triage, diagnostics, safe remediation, and user communication.</p>
+            </div>
+            <div class="summary-score-ring">
+              <strong id="summary-score-num">0 / 12</strong>
+              <span id="summary-score-pct">0% accuracy</span>
+            </div>
+          </div>
+
+          <div class="competency-grid" id="competency-grid"></div>
+
+          <div class="sim-boundary">
+            <strong>Simulated practice boundary:</strong> This scorecard reflects simulated Level 1 practice decisions inside a bounded browser preview. It is not an accredited qualification, certification exam, or verified employment record.
+          </div>
+
+          <div class="waitlist-card">
+            <h3>Want early access to the full 30-ticket Help Desk Simulator?</h3>
+            <p>We are building the full Twilight Role Labs queue—Daily Ticket of the Day, Quick Shift, Full Shift, Weakest Skills, and reviewable ticket notes. Drop your email to get notified when early access opens.</p>
+            <form class="waitlist-form" id="sim-waitlist-form" novalidate>
+              <input type="email" name="email" autocomplete="email" placeholder="you@domain.com" aria-label="Email address for early access" required>
+              <input type="text" name="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button type="submit" class="btn-sim" id="sim-waitlist-submit">Join early access</button>
+            </form>
+            <div class="rm-status" id="sim-waitlist-status" role="status" aria-live="polite"></div>
+            <div class="rm-deliver" id="sim-waitlist-deliver">
+              <strong>You are on the early-access list.</strong> While the full 30-ticket simulator is in development, grab the three free Enter guides below or jump into The Break Room Discord to trade troubleshooting notes.
+            </div>
+          </div>
+
+          <div class="next-resources-title">Keep building right now // Free Enter resources &amp; community</div>
+          <div class="freebie-grid">
+            <article class="freebie-card">
+              <span class="f-tag">Free PDF</span>
+              <h4>IT Career Roadmap</h4>
+              <p>Pick a realistic entry lane and see what hands-on proof hiring managers actually ask about.</p>
+              <a href="/roadmap/">Get the roadmap →</a>
+            </article>
+            <article class="freebie-card">
+              <span class="f-tag">Free PDF</span>
+              <h4>CompTIA A+ v15 Cheat Sheet</h4>
+              <p>Ports, troubleshooting flow, Windows tools, and core exam anchors on one clean sheet.</p>
+              <a href="/cheat-sheet/">Get the cheat sheet →</a>
+            </article>
+            <article class="freebie-card">
+              <span class="f-tag">Free PDF</span>
+              <h4>Homelab Starter</h4>
+              <p>Turn the laptop you already own into a repeatable practice lab without buying rack gear.</p>
+              <a href="/homelab-starter/">Start your homelab →</a>
+            </article>
+            <article class="freebie-card discord">
+              <span class="f-tag">Community</span>
+              <h4>The Break Room</h4>
+              <p>Daily troubleshooting drills, homelab breakdowns, and people working toward their first desk.</p>
+              <a href="https://discord.gg/QKGsTZRWMx" target="_blank" rel="noopener">Join Discord →</a>
+            </article>
+          </div>
+
+          <div class="action-footer" style="margin-top:1.4rem">
+            <button type="button" class="btn-sim btn-sim-ghost" id="btn-replay-summary">Run the 3-ticket shift again</button>
+            <a class="btn-sim" href="/enter/">Back to Enter Technology →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-below-strip">
+        <div class="strip-card">
+          <span>Free // Start here</span>
+          <h3>Not sure which IT lane fits?</h3>
+          <p>Use the free Roadmap and Homelab Starter to build real troubleshooting habits alongside your study notes.</p>
+          <a href="/roadmap/">Open the free roadmap →</a>
+        </div>
+        <div class="strip-card">
+          <span>Free // Study anchor</span>
+          <h3>Prepping for CompTIA A+ v15?</h3>
+          <p>Grab the free A+ v15 Cheat Sheet—ports, tools, and diagnostic sequence you will actually use on a desk.</p>
+          <a href="/cheat-sheet/">Open the cheat sheet →</a>
+        </div>
+        <div class="strip-card">
+          <span>Community // The Break Room</span>
+          <h3>Build it. Break it. Get hired.</h3>
+          <p>Bring your ticket notes, homelab questions, or exam bottlenecks into The Break Room Discord.</p>
+          <a href="https://discord.gg/QKGsTZRWMx" target="_blank" rel="noopener">Join The Break Room →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="footer-inner"><div>&copy; 2026 <span class="nc">Twilight Technology LLC</span> &middot; Atlanta, GA &middot; <a class="footer-link" href="/labs/">Labs</a></div><div class="footer-status">Practice with purpose</div></div></footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/lead-magnet-capture.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STAGE_LABELS = ['01 Triage', '02 Diagnose', '03 Action', '04 Handoff'];
+  var COMP_KEYS = ['triage', 'diagnose', 'action', 'handoff'];
+  var COMP_NAMES = {
+    triage: 'Triage & Scope',
+    diagnose: 'Diagnostics',
+    action: 'Safe Remediation',
+    handoff: 'User & Ticket Note'
+  };
+
+  var TICKETS = [
+    {
+      id: 'INC-1041',
+      shortLabel: 'Ticket #01 · APIPA',
+      category: 'Wi-Fi / DHCP',
+      sla: 'SLA: 20m',
+      host: 'ELENA-LT12 · WIN11',
+      subject: 'Connected to Corp-WiFi, but nothing loads',
+      reporter: 'Elena Park',
+      dept: 'Operations · Conf Room B',
+      quote: '"My laptop says Connected to Corp-WiFi, full bars, but Chrome and Teams will not load anything. I have a vendor review call in 20 minutes."',
+      clues: [
+        'SSID shows Corp-WiFi (VLAN 24) with strong signal.',
+        'A coworker two doors down on wired VLAN 12 is online normally.',
+        'No planned network maintenance is listed on the status board.'
+      ],
+      initialTerm: 'C:\\Users\\epark> # Waiting for diagnostic command...\n# Tip: Gather read-only network state before changing adapter settings.',
+      steps: [
+        {
+          key: 'triage',
+          kicker: 'Step 01 // Triage & Priority',
+          prompt: 'How should you classify this ticket right now?',
+          choices: [
+            {
+              text: 'P1 Critical Outage — page the on-call network engineer immediately for a site-wide outage.',
+              correct: false,
+              feedback: 'Too fast. You only have one confirmed user on VLAN 24 and a coworker on VLAN 12 is fine. Check local state before declaring a site-wide P1.'
+            },
+            {
+              text: 'P2 High (Single User, Time-Sensitive) — verify local IP/DHCP state first while watching for other VLAN 24 reports.',
+              correct: true,
+              feedback: 'Right call. Single-user impact with an imminent meeting warrants fast handling without triggering a false site-wide P1.'
+            },
+            {
+              text: 'P4 Low — tell Elena to switch to her personal phone hotspot and close the ticket.',
+              correct: false,
+              feedback: 'Closing without diagnosing leaves a real corporate Wi-Fi issue unresolved and pushes work onto an unmanaged network.'
+            }
+          ]
+        },
+        {
+          key: 'diagnose',
+          kicker: 'Step 02 // Diagnostic Command',
+          prompt: 'Which read-only check gives you the cleanest proof of what is broken?',
+          choices: [
+            {
+              text: 'Run ipconfig /all to inspect IPv4 address, subnet mask, default gateway, and DHCP server.',
+              correct: true,
+              term: 'C:\\Users\\epark> ipconfig /all\n\nWireless LAN adapter Wi-Fi:\n   DHCP Enabled. . . . . . . . . : Yes\n   Autoconfiguration IPv4 Address: 169.254.48.19(Preferred)\n   Subnet Mask . . . . . . . . . : 255.255.0.0\n   Default Gateway . . . . . . . : \n   DHCP Server . . . . . . . . . : (none)',
+              feedback: 'Clean diagnostic hit. 169.254.48.19 is an APIPA address with a blank default gateway—meaning the laptop never received a DHCP lease on VLAN 24.'
+            },
+            {
+              text: 'Disable Windows Defender Firewall to see if the firewall is blocking Chrome.',
+              correct: false,
+              term: 'C:\\Users\\epark> # Policy block: Disabling endpoint firewall is not a valid first diagnostic step.',
+              feedback: 'Never drop endpoint security controls to guess at a connectivity issue. Read-only inspection comes first.'
+            },
+            {
+              text: 'Uninstall and reinstall the Wi-Fi driver immediately.',
+              correct: false,
+              term: 'C:\\Users\\epark> # Driver reinstall skipped — adapter is already associated with Corp-WiFi.',
+              feedback: 'The adapter is associated with the SSID. Check whether it actually received an IP address before tearing out drivers.'
+            }
+          ]
+        },
+        {
+          key: 'action',
+          kicker: 'Step 03 // Next Safe Action',
+          prompt: 'You confirmed 169.254.48.19 (APIPA) and no DHCP server. What is the safest next move?',
+          choices: [
+            {
+              text: 'Manually assign a random static IP from VLAN 12 so she can make her meeting.',
+              correct: false,
+              feedback: 'Wrong subnet and high risk of an IP conflict. A static IP on the wrong VLAN will not route and breaks change control.'
+            },
+            {
+              text: 'Run ipconfig /release and ipconfig /renew; if DHCP still times out on VLAN 24, move her to a working jack or VLAN and escalate VLAN 24 DHCP/relay to NetOps.',
+              correct: true,
+              term: 'C:\\Users\\epark> ipconfig /release && ipconfig /renew\nAn error occurred while renewing interface Wi-Fi : unable to contact your DHCP server.\n# Confirmed: VLAN 24 DHCP lease failure — ready for clean NetOps escalation.',
+              feedback: 'Textbook L1 work. You tested lease renewal, kept her moving safely for her meeting, and isolated the failure to VLAN 24 DHCP/relay for NetOps.'
+            },
+            {
+              text: 'Reimage the laptop because Windows assigned an invalid IP address.',
+              correct: false,
+              feedback: 'APIPA is normal fallback behavior when DHCP does not answer—not an OS corruption issue.'
+            }
+          ]
+        },
+        {
+          key: 'handoff',
+          kicker: 'Step 04 // User Update & Ticket Note',
+          prompt: 'Pick the clearest update and escalation note.',
+          choices: [
+            {
+              text: '"Your laptop pulled an APIPA 169.254.48.19 address because DHCP relay on VLAN 24 failed DORA discovery."',
+              correct: false,
+              feedback: 'Too jargon-heavy for an end user who just needs to know how to make her 20-minute meeting.'
+            },
+            {
+              text: 'User: "Conference Room B Wi-Fi is not handing out network addresses right now. Let\'s move you to the wired port / open desk for your call while our network team fixes Room B." Ticket: Logs 169.254.48.19, failed renew, VLAN 24 vs VLAN 12 OK.',
+              correct: true,
+              feedback: 'Strong handoff. Plain English for Elena, exact evidence (169.254.48.19, renew timeout, VLAN scope) for NetOps.'
+            },
+            {
+              text: '"Wi-Fi broken, escalated to network team."',
+              correct: false,
+              feedback: 'A vague handoff forces the next engineer to repeat every test you already ran.'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'INC-1042',
+      shortLabel: 'Ticket #02 · DNS',
+      category: 'Networking / DNS',
+      sla: 'SLA: 30m',
+      host: 'MARCUS-DT09 · WIN11',
+      subject: '"The internet is down" — browser fails on every site',
+      reporter: 'Marcus Bell',
+      dept: 'Accounts Payable · 3rd Floor',
+      quote: '"The whole internet is down at my desk. Every website says this site cannot be reached, and I need to open our vendor portal."',
+      clues: [
+        'Wired Ethernet link light is green on the desktop.',
+        'Marcus mentions his Teams voice call stayed connected for a minute after websites stopped loading.',
+        'Internal DNS server assigned by DHCP is 10.20.0.53.'
+      ],
+      initialTerm: 'C:\\Users\\mbell> # Waiting for diagnostic command...\n# Tip: Separate raw IP reachability from DNS name resolution.',
+      steps: [
+        {
+          key: 'triage',
+          kicker: 'Step 01 // Triage & Scope',
+          prompt: 'What is your first move before labeling this an ISP outage?',
+          choices: [
+            {
+              text: 'Send a company-wide alert saying the building ISP is offline.',
+              correct: false,
+              feedback: 'An active Teams call is a huge clue that packets may still be flowing. Test before broadcasting an outage.'
+            },
+            {
+              text: 'Test IP reachability vs. name resolution on Marcus\'s desk and check if a nearby 3rd-floor desk sees the same failure.',
+              correct: true,
+              feedback: 'Exactly right. Separate "no internet" from "no DNS" and establish whether this is one host or a shared DNS service.'
+            },
+            {
+              text: 'Ask Marcus to clear his browser bookmarks and reboot three times.',
+              correct: false,
+              feedback: 'Guessing wastes time when a 10-second command tells you immediately whether routing or DNS is failing.'
+            }
+          ]
+        },
+        {
+          key: 'diagnose',
+          kicker: 'Step 02 // Diagnostic Command',
+          prompt: 'Which diagnostic pair cleanly separates routing from DNS?',
+          choices: [
+            {
+              text: 'Run ping 8.8.8.8 and nslookup google.com.',
+              correct: true,
+              term: 'C:\\Users\\mbell> ping 8.8.8.8 -n 2\nReply from 8.8.8.8: bytes=32 time=14ms TTL=117\nReply from 8.8.8.8: bytes=32 time=14ms TTL=117\n\nC:\\Users\\mbell> nslookup google.com\nDNS request timed out.\nServer:  UnKnown\nAddress:  10.20.0.53',
+              feedback: 'Nail on the head. 8.8.8.8 replies in 14ms—routing and internet are up. Name resolution against 10.20.0.53 is timing out.'
+            },
+            {
+              text: 'Run sfc /scannow to check Windows system files.',
+              correct: false,
+              term: 'C:\\Users\\mbell> # sfc /scannow takes 15+ minutes and does not test network or DNS.',
+              feedback: 'Wrong tool for the symptom. Always test network layers directly before running slow OS repairs.'
+            },
+            {
+              text: 'Install Firefox to see if Edge and Chrome are both broken.',
+              correct: false,
+              term: 'C:\\Users\\mbell> # Browser swap does not test DNS server 10.20.0.53.',
+              feedback: 'Installing extra software does not isolate why hostnames are failing to resolve.'
+            }
+          ]
+        },
+        {
+          key: 'action',
+          kicker: 'Step 03 // Next Safe Action',
+          prompt: 'ping 8.8.8.8 succeeded (14ms), but nslookup against 10.20.0.53 timed out. What next?',
+          choices: [
+            {
+              text: 'Replace the Ethernet patch cable at his desk.',
+              correct: false,
+              feedback: '14ms replies to 8.8.8.8 already proved the cable and switch port are passing traffic cleanly.'
+            },
+            {
+              text: 'Run ipconfig /flushdns, test nslookup against the secondary internal DNS server, and escalate 10.20.0.53 to Infra if primary DNS is unresponsive for multiple hosts.',
+              correct: true,
+              term: 'C:\\Users\\mbell> ipconfig /flushdns\nSuccessfully flushed the DNS Resolver Cache.\nC:\\Users\\mbell> nslookup google.com 10.20.0.54\nName:    google.com\nAddresses: 142.250.190.78\n# Primary DNS 10.20.0.53 down; secondary 10.20.0.54 healthy.',
+              feedback: 'Clean isolation. You verified secondary internal DNS works and captured hard proof that primary DNS 10.20.0.53 needs Infrastructure attention.'
+            },
+            {
+              text: 'Hardcode a public consumer DNS server on his workstation permanently and close the ticket.',
+              correct: false,
+              feedback: 'Hardcoding external DNS breaks internal Active Directory and intranet name resolution, and hides a failing internal DNS server.'
+            }
+          ]
+        },
+        {
+          key: 'handoff',
+          kicker: 'Step 04 // User Update & Ticket Note',
+          prompt: 'Which documentation leaves the clearest trail for Marcus and Infrastructure?',
+          choices: [
+            {
+              text: 'User: "Your network connection is up—our address-lookup service (DNS) hit a snag. I\'ve logged it with our server team and will update you in 15 minutes." Ticket: Logs 8.8.8.8 14ms OK, 10.20.0.53 timeout, 10.20.0.54 OK.',
+              correct: true,
+              feedback: 'Clear, calm, and actionable. Marcus understands what is happening without jargon, and Infra gets exact server IPs and test results.'
+            },
+            {
+              text: '"Internet is fine, told user to wait."',
+              correct: false,
+              feedback: 'Dismisses the user\'s real blocker and omits the exact DNS failure you discovered.'
+            },
+            {
+              text: '"DNS broken. Please fix ASAP."',
+              correct: false,
+              feedback: 'Missing which DNS server timed out, which one responded, and what host was tested.'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'INC-1043',
+      shortLabel: 'Ticket #03 · AD Lockout',
+      category: 'Identity / AD',
+      sla: 'SLA: 15m',
+      host: 'DC01 · SECURITY LOG',
+      subject: 'Account keeps locking out every 15 minutes after password change',
+      reporter: 'Devon Brooks',
+      dept: 'Field Sales · Remote VPN',
+      quote: '"I changed my password this morning like the reminder asked. Help desk unlocked me twice already, and 15 minutes later I am locked out again."',
+      clues: [
+        'Password was changed at 8:05 AM today.',
+        'Devon works on a company laptop over VPN and also checks company email on a work iPhone.',
+        'Mapped a shared finance drive manually last month.'
+      ],
+      initialTerm: 'PS C:\\Admin> # Waiting for diagnostic check...\n# Tip: Repeated lockouts after a password change almost always mean stale cached credentials.',
+      steps: [
+        {
+          key: 'triage',
+          kicker: 'Step 01 // Triage & Pattern Recognition',
+          prompt: 'Devon has already been unlocked twice today. What is the right L1 stance?',
+          choices: [
+            {
+              text: 'Unlock the account a third time and close the ticket—it will probably clear up.',
+              correct: false,
+              feedback: 'Blind unlocks do not stop a device or service retrying the old password every 15 minutes.'
+            },
+            {
+              text: 'Stop the unlock loop—identify the lockout source in AD logs and hunt down every place the old password is cached.',
+              correct: true,
+              feedback: 'Exactly right. A 15-minute lockout cadence right after a password change is classic stale-credential replay.'
+            },
+            {
+              text: 'Disable the Active Directory lockout policy for Devon\'s account so he stops getting locked out.',
+              correct: false,
+              feedback: 'Never weaken identity security controls to mask a client-side credential issue.'
+            }
+          ]
+        },
+        {
+          key: 'diagnose',
+          kicker: 'Step 02 // Diagnostic Check',
+          prompt: 'Which read-only check pinpoints what is triggering the lockouts?',
+          choices: [
+            {
+              text: 'Query Security Event ID 4740 on the PDC Emulator for Caller Computer Name and review Devon\'s mobile mail + Windows Credential Manager.',
+              correct: true,
+              term: 'PS C:\\Admin> Get-WinEvent -FilterHashtable @{LogName="Security";Id=4740} -MaxEvents 2\nTargetUserName: dbrooks\nCallerComputerName: DEVON-LT04 (mapped drive retry) / EXCH-EAS-GW (work iPhone mail sync every 15m)',
+              feedback: 'Bullseye. Event ID 4740 isolates the exact caller hosts—here both a stale Credential Manager entry on DEVON-LT04 and the iPhone mail sync.'
+            },
+            {
+              text: 'Reset Devon\'s password a second time without checking any logs.',
+              correct: false,
+              term: 'PS C:\\Admin> # Password reset skipped — another reset will not clear stale devices.',
+              feedback: 'Resetting the password again just guarantees every stale app keeps failing with an even older password.'
+            },
+            {
+              text: 'Add Devon to Domain Admins temporarily to see if permissions are causing the lockouts.',
+              correct: false,
+              term: 'PS C:\\Admin> # Policy block: Unauthorized privilege escalation.',
+              feedback: 'Hard security violation. Lockouts are an authentication failure, never a reason to grant elevated privileges.'
+            }
+          ]
+        },
+        {
+          key: 'action',
+          kicker: 'Step 03 // Next Safe Action',
+          prompt: 'You found stale credentials on DEVON-LT04 and his work iPhone. What fixes the root cause?',
+          choices: [
+            {
+              text: 'Clear stale entries in Windows Credential Manager, disconnect/remap the saved drive with the new password, update the work iPhone mail password, then unlock once and verify.',
+              correct: true,
+              term: 'PS C:\\Admin> Unlock-ADAccount -Identity dbrooks\n# Stale Credential Manager entries cleared on DEVON-LT04\n# Work iPhone Exchange sync re-authenticated\n# BadPwdCount: 0 after 20-minute watch window',
+              feedback: 'Clean root-cause resolution. You removed the replay sources before unlocking, then verified BadPwdCount stayed at zero.'
+            },
+            {
+              text: 'Wipe the laptop and ship a replacement.',
+              correct: false,
+              feedback: 'Massive overreaction—and it would not even fix the work iPhone retrying the old password.'
+            },
+            {
+              text: 'Give Devon a shared generic account until tomorrow.',
+              correct: false,
+              feedback: 'Shared accounts break auditability and violate identity policy.'
+            }
+          ]
+        },
+        {
+          key: 'handoff',
+          kicker: 'Step 04 // User Update & Ticket Note',
+          prompt: 'How do you close this ticket so it does not bounce back?',
+          choices: [
+            {
+              text: '"Unlocked account."',
+              correct: false,
+              feedback: 'Leaves zero record of the root cause or what prevented the fourth lockout.'
+            },
+            {
+              text: 'User: "Your old password was still saved on your phone mail app and a mapped drive, which retried every 15 minutes. Both are updated and your account is unlocked—let me know if anything prompts again." Ticket: Logs Event ID 4740 sources, cleared locations, and clean watch window.',
+              correct: true,
+              feedback: 'Complete, reviewable L1 documentation. The user knows why it happened, and any future tech can see the exact root cause and fix.'
+            },
+            {
+              text: '"Tell user not to change passwords on Mondays."',
+              correct: false,
+              feedback: 'Unprofessional and ignores the actual technical cause.'
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  var state = {
+    ticketIdx: 0,
+    stepIdx: 0,
+    answers: {},
+    completed: false
+  };
+
+  var elTabs = document.getElementById('sim-tabs');
+  var elScorePill = document.getElementById('sim-score-pill');
+  var elProgress = document.getElementById('sim-progress-fill');
+  var elWorkspace = document.getElementById('sim-workspace');
+  var elSummary = document.getElementById('sim-summary');
+  var elMeta = document.getElementById('ticket-meta');
+  var elSubject = document.getElementById('ticket-subject');
+  var elReporter = document.getElementById('ticket-reporter');
+  var elDept = document.getElementById('ticket-dept');
+  var elQuote = document.getElementById('ticket-quote');
+  var elClues = document.getElementById('ticket-clues');
+  var elTermHost = document.getElementById('term-host');
+  var elTermOut = document.getElementById('term-output');
+  var elStagePills = document.getElementById('stage-pills');
+  var elPromptKicker = document.getElementById('prompt-kicker');
+  var elPromptTitle = document.getElementById('prompt-title');
+  var elChoices = document.getElementById('choice-list');
+  var elFeedback = document.getElementById('feedback-box');
+  var elFeedbackHead = document.getElementById('feedback-head');
+  var elFeedbackBody = document.getElementById('feedback-body');
+  var elBtnNext = document.getElementById('btn-next');
+  var elBtnReset = document.getElementById('btn-reset-shift');
+  var elBtnReplay = document.getElementById('btn-replay-summary');
+
+  function answerKey(tIdx, sIdx) {
+    return tIdx + ':' + sIdx;
+  }
+
+  function countStats() {
+    var totalAnswered = 0;
+    var totalCorrect = 0;
+    var byComp = { triage: 0, diagnose: 0, action: 0, handoff: 0 };
+    for (var t = 0; t < TICKETS.length; t++) {
+      for (var s = 0; s < TICKETS[t].steps.length; s++) {
+        var ans = state.answers[answerKey(t, s)];
+        if (ans) {
+          totalAnswered++;
+          if (ans.correct) {
+            totalCorrect++;
+            byComp[TICKETS[t].steps[s].key]++;
+          }
+        }
+      }
+    }
+    return { answered: totalAnswered, correct: totalCorrect, byComp: byComp };
+  }
+
+  function isTicketDone(tIdx) {
+    for (var s = 0; s < TICKETS[tIdx].steps.length; s++) {
+      if (!state.answers[answerKey(tIdx, s)]) return false;
+    }
+    return true;
+  }
+
+  function renderTabs() {
+    elTabs.innerHTML = '';
+    TICKETS.forEach(function (tk, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sim-tab' + (!state.completed && state.ticketIdx === idx ? ' active' : '') + (isTicketDone(idx) ? ' done' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', (!state.completed && state.ticketIdx === idx) ? 'true' : 'false');
+      btn.dataset.ticketIdx = String(idx);
+      btn.innerHTML = '<span class="dot"></span><span>' + tk.shortLabel + '</span>';
+      elTabs.appendChild(btn);
+    });
+  }
+
+  function renderTerm(ticket) {
+    var output = ticket.initialTerm;
+    for (var s = 0; s <= state.stepIdx; s++) {
+      var ans = state.answers[answerKey(state.ticketIdx, s)];
+      if (ans) {
+        var ch = ticket.steps[s].choices[ans.choiceIdx];
+        if (ch && ch.term) output = ch.term;
+      }
+    }
+    elTermHost.textContent = ticket.host;
+    elTermOut.textContent = output;
+  }
+
+  function renderWorkspace() {
+    var stats = countStats();
+    elScorePill.textContent = 'Score: ' + stats.correct + ' / 12';
+    elProgress.style.width = Math.round((stats.answered / 12) * 100) + '%';
+    renderTabs();
+
+    if (state.completed) {
+      elWorkspace.style.display = 'none';
+      elSummary.classList.add('show');
+      renderSummary(stats);
+      return;
+    }
+
+    elWorkspace.style.display = '';
+    elSummary.classList.remove('show');
+
+    var ticket = TICKETS[state.ticketIdx];
+    var step = ticket.steps[state.stepIdx];
+    var saved = state.answers[answerKey(state.ticketIdx, state.stepIdx)];
+
+    elMeta.innerHTML =
+      '<span class="ticket-id">' + ticket.id + '</span>' +
+      '<span class="ticket-tag">' + ticket.category + '</span>' +
+      '<span class="ticket-sla">' + ticket.sla + '</span>';
+    elSubject.textContent = ticket.subject;
+    elReporter.textContent = ticket.reporter;
+    elDept.textContent = ticket.dept;
+    elQuote.textContent = ticket.quote;
+
+    elClues.innerHTML = '';
+    ticket.clues.forEach(function (clue) {
+      var li = document.createElement('li');
+      li.textContent = clue;
+      elClues.appendChild(li);
+    });
+
+    renderTerm(ticket);
+
+    elStagePills.innerHTML = '';
+    STAGE_LABELS.forEach(function (label, idx) {
+      var div = document.createElement('div');
+      var done = Boolean(state.answers[answerKey(state.ticketIdx, idx)]);
+      div.className = 'stage-pill' + (idx === state.stepIdx ? ' current' : (done ? ' done' : ''));
+      div.textContent = label;
+      elStagePills.appendChild(div);
+    });
+
+    elPromptKicker.textContent = step.kicker;
+    elPromptTitle.textContent = step.prompt;
+
+    var letters = ['A', 'B', 'C'];
+    elChoices.innerHTML = '';
+    step.choices.forEach(function (ch, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'choice-btn';
+      btn.dataset.choiceIdx = String(idx);
+      if (saved) {
+        btn.disabled = true;
+        if (ch.correct) btn.classList.add('is-correct');
+        else if (saved.choiceIdx === idx && !ch.correct) btn.classList.add('is-wrong');
+      }
+      btn.innerHTML = '<span class="choice-key">' + letters[idx] + '</span><span>' + ch.text + '</span>';
+      elChoices.appendChild(btn);
+    });
+
+    if (saved) {
+      var picked = step.choices[saved.choiceIdx];
+      elFeedback.className = 'feedback-box show ' + (picked.correct ? 'good' : 'warn');
+      elFeedbackHead.textContent = picked.correct ? 'Good L1 call' : 'Watch the trap';
+      elFeedbackBody.textContent = picked.feedback;
+      elBtnNext.disabled = false;
+      var isLastStep = state.stepIdx === ticket.steps.length - 1;
+      var isLastTicket = state.ticketIdx === TICKETS.length - 1;
+      if (isLastStep && isLastTicket) elBtnNext.textContent = 'View shift scorecard →';
+      else if (isLastStep) elBtnNext.textContent = 'Next ticket →';
+      else elBtnNext.textContent = 'Next step →';
+    } else {
+      elFeedback.className = 'feedback-box';
+      elFeedbackHead.textContent = '';
+      elFeedbackBody.textContent = '';
+      elBtnNext.disabled = true;
+      elBtnNext.textContent = 'Next step →';
+    }
+  }
+
+  function renderSummary(stats) {
+    var pct = Math.round((stats.correct / 12) * 100);
+    document.getElementById('summary-score-num').textContent = stats.correct + ' / 12';
+    document.getElementById('summary-score-pct').textContent = pct + '% accuracy';
+
+    var headline = document.getElementById('summary-headline');
+    var sub = document.getElementById('summary-sub');
+    if (stats.correct >= 10) {
+      headline.textContent = 'Desk-ready instincts on this shift.';
+      sub.textContent = 'You separated symptoms from root cause, checked read-only evidence before changing settings, and kept your user updates clear.';
+    } else if (stats.correct >= 7) {
+      headline.textContent = 'Solid foundation—tighten a few L1 habits.';
+      sub.textContent = 'You caught the core technical issues. Review the steps where a shortcut or vague handoff tripped you up, then run the shift again.';
+    } else {
+      headline.textContent = 'Good first rep—now you see how the desk thinks.';
+      sub.textContent = 'Real help desk work rewards checking facts before acting and documenting cleanly. Grab the free guides below and take another pass.';
+    }
+
+    var grid = document.getElementById('competency-grid');
+    grid.innerHTML = '';
+    COMP_KEYS.forEach(function (k) {
+      var val = stats.byComp[k] || 0;
+      var card = document.createElement('div');
+      card.className = 'comp-card';
+      card.innerHTML =
+        '<span>' + COMP_NAMES[k] + '</span>' +
+        '<strong>' + val + ' / 3</strong>' +
+        '<div class="comp-bar"><i style="width:' + Math.round((val / 3) * 100) + '%"></i></div>';
+      grid.appendChild(card);
+    });
+  }
+
+  elTabs.addEventListener('click', function (ev) {
+    var tab = ev.target.closest('.sim-tab');
+    if (!tab) return;
+    state.completed = false;
+    state.ticketIdx = Number(tab.dataset.ticketIdx || 0);
+    state.stepIdx = 0;
+    renderWorkspace();
+  });
+
+  elChoices.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.choice-btn');
+    if (!btn || btn.disabled) return;
+    var cIdx = Number(btn.dataset.choiceIdx || 0);
+    var step = TICKETS[state.ticketIdx].steps[state.stepIdx];
+    var choice = step.choices[cIdx];
+    if (!choice) return;
+    state.answers[answerKey(state.ticketIdx, state.stepIdx)] = {
+      choiceIdx: cIdx,
+      correct: Boolean(choice.correct)
+    };
+    renderWorkspace();
+  });
+
+  elBtnNext.addEventListener('click', function () {
+    var ticket = TICKETS[state.ticketIdx];
+    if (state.stepIdx < ticket.steps.length - 1) {
+      state.stepIdx++;
+    } else if (state.ticketIdx < TICKETS.length - 1) {
+      state.ticketIdx++;
+      state.stepIdx = 0;
+    } else {
+      state.completed = true;
+      if (typeof window.plausible === 'function') {
+        var st = countStats();
+        window.plausible('HelpDeskSimComplete', { props: { score: st.correct + '/12' } });
+      }
+    }
+    renderWorkspace();
+  });
+
+  function resetShift() {
+    state.ticketIdx = 0;
+    state.stepIdx = 0;
+    state.answers = {};
+    state.completed = false;
+    renderWorkspace();
+  }
+
+  elBtnReset.addEventListener('click', resetShift);
+  elBtnReplay.addEventListener('click', resetShift);
+
+  if (window.TwilightLeadMagnet) {
+    window.TwilightLeadMagnet.wireForm({
+      formId: 'sim-waitlist-form',
+      buttonId: 'sim-waitlist-submit',
+      statusId: 'sim-waitlist-status',
+      deliverId: 'sim-waitlist-deliver',
+      lane: 'breakroom',
+      guideLabel: 'Help Desk Simulator Early Access (3-Ticket Preview)',
+      urgency: 'Early access waitlist',
+      nextStep: 'Notify when Twilight Role Labs Help Desk Simulator early access opens.',
+      safetyNote: 'Public simulator early-access request; no sensitive client data requested.',
+      eventName: 'HelpDeskSimWaitlist',
+      unavailableNotice: 'Early-access signup is temporarily unavailable — email james@twilighttech.io or join The Break Room Discord below.',
+      fallbackNotice: 'We could not confirm your signup receipt right now — email james@twilighttech.io or join The Break Room Discord below.',
+      getDetail: function () {
+        var st = countStats();
+        return 'sim_score=' + st.correct + '/12';
+      }
+    });
+  }
+
+  renderWorkspace();
+})();
+</script>
+<script src="/assets/jbot-frontdesk-content.js?v=20261102-frontdesk-v9" defer></script>
+<script src="/assets/jbot-widget.js?v=20261102-frontdesk-v9" defer></script>
+</body>
+</html>

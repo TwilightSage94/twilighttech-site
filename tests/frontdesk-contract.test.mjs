@@ -476,3 +476,25 @@ test('all production pages request the current widget version', () => {
     );
   });
 });
+
+test('Help Desk Shift Preview (/enter/sim/) stays deterministic, bounded, and wired to Turnstile + live freebies', () => {
+  const sim = readFileSync(resolve(root, 'enter/sim/index.html'), 'utf8');
+  assert.match(sim, /<body class="stage-enter">/);
+  assert.match(sim, /INC-1041/);
+  assert.match(sim, /INC-1042/);
+  assert.match(sim, /INC-1043/);
+  assert.match(sim, /169\.254\.48\.19/);
+  assert.match(sim, /ping 8\.8\.8\.8/);
+  assert.match(sim, /Event ID 4740/);
+  assert.match(sim, /not an accredited qualification/i);
+  assert.match(sim, /\/assets\/lead-magnet-capture\.js/);
+  assert.match(sim, /lane:\s*'breakroom'/);
+  assert.match(sim, /href="\/roadmap\/"/);
+  assert.match(sim, /href="\/cheat-sheet\/"/);
+  assert.match(sim, /href="\/homelab-starter\/"/);
+  assert.match(sim, /discord\.gg\/QKGsTZRWMx/);
+  assert.match(sim, /jbot-frontdesk-content\.js\?v=20261102-frontdesk-v9/);
+  assert.match(sim, /jbot-widget\.js\?v=20261102-frontdesk-v9/);
+  assert.doesNotMatch(sim, /\$\s*\d/);
+});
+
