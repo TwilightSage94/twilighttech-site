@@ -182,14 +182,13 @@ test('supporting pages identify their active mission stage', () => {
       'cheat-sheet/index.html',
       'strategy/index.html',
     ],
-    Sustain: ['services/index.html', 'managed-it/index.html'],
+    Sustain: ['services/index.html', 'managed-it/index.html', 'site-chat/index.html'],
     Further: [
       'further/index.html',
       'ai/index.html',
       'ai/go-live-review/index.html',
       'ai/operations/index.html',
       'ai/yours/index.html',
-      'site-chat/index.html',
     ],
     Labs: ['labs/workshop/index.html'],
   };
@@ -372,6 +371,19 @@ test('Sustain opens as an operations floor before presenting the service catalog
   assert.doesNotMatch(page, /Four steps,[\s\S]*no surprises|Three doors,[\s\S]*not nineteen/);
   assert.match(page, /class="skip-link" href="#main-content"/);
   assert.match(page, /<main class="shell" id="main-content" tabindex="-1">/);
+});
+
+test('Sustain surfaces stay free of legacy emergency SLAs and link directly to live demos', () => {
+  const legacyPage = readFileSync(resolve(root, 'managed-it/index.html'), 'utf8');
+  const servicesPage = readFileSync(resolve(root, 'services/index.html'), 'utf8');
+  const siteChat = readFileSync(resolve(root, 'site-chat/index.html'), 'utf8');
+
+  assert.doesNotMatch(legacyPage, /1-Hour Emergency Response|4-Hour Response|After-hours emergency support|SOC-lite|Twilight Sentinel — AI Security Platform/i);
+  assert.doesNotMatch(servicesPage, /1-Hour Emergency Response|4-Hour Response|After-hours emergency support/i);
+  assert.match(siteChat, /href="\/site-chat\/demo\/"/);
+  assert.doesNotMatch(contentSource, /https:\/\/twilighttech\.io\/managed-it\//);
+  assert.match(contentSource, /https:\/\/twilighttech\.io\/services\/#managed-plans/);
+  assert.match(contentSource, /https:\/\/twilighttech\.io\/site-chat\/demo\//);
 });
 
 test('public pages scope commercial work without publishing price points', () => {

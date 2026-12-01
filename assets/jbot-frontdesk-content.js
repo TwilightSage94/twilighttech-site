@@ -138,15 +138,18 @@
       },
       'site-chat': {
         title: 'Website Front Desk Build',
-        copy: 'See exactly what ships, what it costs, and how the front desk keeps every visitor on a clear next step.',
-        links: [{ label: 'Explore the Website Front Desk', href: 'https://twilighttech.io/site-chat/' }]
+        copy: 'See what ships in Guide, Qualify, and Optimize, or click through our fictional white-label demo.',
+        links: [
+          { label: 'Explore the Website Front Desk', href: 'https://twilighttech.io/site-chat/' },
+          { label: 'Try the fictional trades demo', href: 'https://twilighttech.io/site-chat/demo/' }
+        ]
       },
       'system-care': {
         title: 'System Care',
         copy: 'Practical support for the systems your team depends on, from Microsoft 365 Secure Resets to ongoing operations.',
         links: [
           { label: 'Browse technical services', href: 'https://twilighttech.io/services/' },
-          { label: 'See Managed IT', href: 'https://twilighttech.io/managed-it/' }
+          { label: 'See Managed Operations', href: 'https://twilighttech.io/services/#managed-plans' }
         ]
       },
       'guides': {
