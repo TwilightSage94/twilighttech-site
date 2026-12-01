@@ -169,7 +169,8 @@
       <h1 class="g-title">Pass the exam. Prove the skill.<br>Get hired. Survive the desk.</h1>
       <p class="g-sub">Practical guides for entering IT and becoming useful once you arrive—built from real help-desk and MSP work, not a publisher's idea of the job.</p>
       <div class="g-actions">
-        <a class="btn btn-solid" href="/roadmap/">Start with the free roadmap</a>
+        <a class="btn btn-solid" href="/enter/sim/">Try the 3-Ticket Shift</a>
+        <a class="btn" href="/roadmap/">Start with the free roadmap</a>
         <a class="btn" href="#offers">Browse the Guides</a>
       </div>
     </div>
@@ -199,15 +200,15 @@
         <p>These are the primary Guides offers. Individual books and smaller editions remain available below when you need something more specific.</p>
       </div>
       <div class="offer-grid">
-        <article class="offer">
+        <article class="offer" id="bundle">
           <div class="offer-stage">Pass / Exam ready</div>
           <h3>A+ Complete Bundle</h3>
-          <p class="offer-copy">Core 1 and Core 2 mapped to the current objectives, with practice questions and fast-reference material.</p>
+          <p class="offer-copy">Core 1 and Core 2 mapped to the current objectives, with practice questions and fast-reference cram material.</p>
           <div class="offer-price">Complete path <span>current digital study system</span></div>
           <ul><li>Both current A+ study guides</li><li>All nine exam domains</li><li>100 practice questions</li><li>PDF and editable DOCX</li></ul>
           <a class="btn" href="/#contact">Ask about the A+ path →</a>
         </article>
-        <article class="offer prove">
+        <article class="offer prove" id="homelab">
           <div class="offer-stage">Prove / Flagship bundle</div>
           <h3>Homelab-to-Hired</h3>
           <p class="offer-copy">Build practical IT projects, document them properly, and turn the work into résumé, portfolio, and interview proof.</p>
@@ -215,7 +216,7 @@
           <ul><li>18 practical IT labs</li><li>Break/fix and troubleshooting practice</li><li>Portfolio documentation system</li><li>Résumé and interview translation</li></ul>
           <a class="btn btn-solid" href="/#contact">Ask about building the proof →</a>
         </article>
-        <article class="offer career">
+        <article class="offer career" id="desk">
           <div class="offer-stage">Thrive / Real desk ready</div>
           <h3>From Cert to Career</h3>
           <p class="offer-copy">The practical bridge from passing an exam to handling real tickets, tools, escalation, and people.</p>
@@ -235,7 +236,8 @@
         <p>Not ready to buy—or not sure what you need? Start with a bounded resource that helps you make the next decision.</p>
       </div>
       <div class="free-list">
-        <a class="free-item" href="/roadmap/"><div class="free-icon">MAP</div><div><strong>Five-Page IT Career Roadmap</strong><span>Choose a direction and stop collecting random certifications.</span></div><div class="free-arrow">→</div></a>
+        <a class="free-item" href="/enter/sim/"><div class="free-icon">SIM</div><div><strong>3-Ticket Help Desk Shift Preview</strong><span>Run a live command prompt, DNS triage, and AD lockout close note in your browser.</span></div><div class="free-arrow">→</div></a>
+        <a class="free-item" href="/roadmap/"><div class="free-icon">MAP</div><div><strong>IT Career Roadmap</strong><span>Choose a direction and stop collecting random certifications.</span></div><div class="free-arrow">→</div></a>
         <a class="free-item" href="/cheat-sheet/"><div class="free-icon">A+</div><div><strong>A+ Cheat-Sheet Pack</strong><span>Fast reference for the concepts that refuse to stay in your head.</span></div><div class="free-arrow">→</div></a>
         <a class="free-item" href="/homelab-starter/"><div class="free-icon">LAB</div><div><strong>Homelab Starter</strong><span>Build your first useful practice environment without buying a server rack.</span></div><div class="free-arrow">→</div></a>
       </div>
@@ -254,15 +256,16 @@
   </section>
 
   <section class="container catalog">
-    <details>
+    <details id="guides-catalog">
       <summary>Browse individual guides and smaller editions</summary>
       <div class="catalog-grid">
         <div class="catalog-item"><strong>A+ Core 1</strong><span>Hardware, networking, mobile devices, virtualization, and troubleshooting.</span><a href="/#contact">Ask about Core 1 →</a></div>
         <div class="catalog-item"><strong>A+ Core 2</strong><span>Operating systems, security, software troubleshooting, and operations.</span><a href="/#contact">Ask about Core 2 →</a></div>
+        <div class="catalog-item" id="cram"><strong>A+ V15 Cram Notes</strong><span>Condensed exam-week review across Core 1 and Core 2 objectives, ports, and troubleshooting order.</span><a href="/#contact">Ask about Cram Notes →</a></div>
+        <div class="catalog-item" id="netplus"><strong>CompTIA Network+ Study Guide</strong><span>Routing, switching, VLANs, DNS/DHCP, wireless, and network troubleshooting for your next step past A+.</span><a href="/#contact">Ask about Network+ →</a></div>
         <div class="catalog-item"><strong>Build It, Break It</strong><span>The full hands-on lab manual for turning study into practical repetition.</span><a href="/#contact">Ask about the lab manual →</a></div>
-        <div class="catalog-item"><strong>Lab Overview</strong><span>The condensed map of all eighteen projects for builders who need the route.</span><a href="/#contact">Ask about the overview →</a></div>
         <div class="catalog-item"><strong>A+ Career Launch Suite</strong><span>Core 1, Core 2, and From Cert to Career in one digital package.</span><a href="/#contact">Ask about the suite →</a></div>
-        <div class="catalog-item"><strong>Need a custom plan?</strong><span>A focused strategy session turns your current week and goal into a fourteen-day plan.</span><a href="/#contact">Ask about a session →</a></div>
+        <div class="catalog-item"><strong>Need a custom plan?</strong><span>A focused strategy session turns your current week and goal into a fourteen-day plan.</span><a href="/strategy/">See the strategy session →</a></div>
       </div>
     </details>
   </section>
@@ -275,6 +278,21 @@
 
 <footer><div class="footer-inner"><div>© 2026 <span class="nc">Twilight Tech LLC</span> · Atlanta, GA</div><div class="footer-status">Guides desk online</div></div></footer>
 <script src="/assets/site.js"></script>
+<script>
+(function () {
+  function openCatalogForHash() {
+    var h = window.location.hash;
+    if (h === '#cram' || h === '#netplus') {
+      var details = document.getElementById('guides-catalog');
+      if (details) details.open = true;
+      var target = document.getElementById(h.slice(1));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  openCatalogForHash();
+  window.addEventListener('hashchange', openCatalogForHash);
+})();
+</script>
 <script src="/assets/jbot-frontdesk-content.js?v=20261102-frontdesk-v9" defer></script>
 <script src="/assets/jbot-widget.js?v=20261102-frontdesk-v9" defer></script>
 </body>

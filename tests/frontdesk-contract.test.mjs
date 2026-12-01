@@ -517,3 +517,30 @@ test('Help Desk Shift Preview (/enter/sim/) stays deterministic, bounded, and wi
   assert.doesNotMatch(sim, /\$\s*\d/);
 });
 
+test('Enter Guides hub and freebies keep cross-links, catalog anchors, and page counts consistent', () => {
+  const guides = readFileSync(resolve(root, 'guides/index.html'), 'utf8');
+  const roadmap = readFileSync(resolve(root, 'roadmap/index.html'), 'utf8');
+  const cheat = readFileSync(resolve(root, 'cheat-sheet/index.html'), 'utf8');
+  const homelab = readFileSync(resolve(root, 'homelab-starter/index.html'), 'utf8');
+
+  assert.match(guides, /href="\/enter\/sim\/"/);
+  assert.match(guides, /id="bundle"/);
+  assert.match(guides, /id="homelab"/);
+  assert.match(guides, /id="desk"/);
+  assert.match(guides, /id="cram"/);
+  assert.match(guides, /id="netplus"/);
+  assert.match(guides, /CompTIA Network\+ Study Guide/);
+  assert.match(guides, /href="\/strategy\/"/);
+  assert.doesNotMatch(guides, /Five-Page IT Career Roadmap/);
+
+  assert.match(roadmap, /4-page/);
+  assert.doesNotMatch(roadmap, /5-page/i);
+  assert.match(roadmap, /href="\/guides\/#bundle"/);
+  assert.match(roadmap, /href="\/enter\/sim\/"/);
+
+  assert.match(cheat, /href="\/guides\/#cram"/);
+  assert.match(cheat, /href="\/enter\/sim\/"/);
+
+  assert.match(homelab, /href="\/guides\/#homelab"/);
+  assert.match(homelab, /href="\/enter\/sim\/"/);
+});
