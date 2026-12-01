@@ -517,3 +517,30 @@ test('Help Desk Shift Preview (/enter/sim/) stays deterministic, bounded, and wi
   assert.doesNotMatch(sim, /\$\s*\d/);
 });
 
+test('Further routes align around Architecture Blueprint gating, hardware-optional Private AI, and B2B-first proof', () => {
+  const furtherPage = readFileSync(resolve(root, 'further/index.html'), 'utf8');
+  const privateAiPage = readFileSync(resolve(root, 'ai/index.html'), 'utf8');
+  const operationsPage = readFileSync(resolve(root, 'ai/operations/index.html'), 'utf8');
+  const yoursPage = readFileSync(resolve(root, 'ai/yours/index.html'), 'utf8');
+
+  assert.match(furtherPage, /id="architecture-blueprint"/);
+  assert.match(furtherPage, /Technical Discovery &amp; Architecture Blueprint/);
+  assert.match(furtherPage, /href="\/site-chat\/"/);
+
+  assert.match(privateAiPage, /Hardware-optional/);
+  assert.match(privateAiPage, /30-Day Controlled Pilot/);
+  assert.doesNotMatch(privateAiPage, /90-Day Pilot|A box in your closet|Priority human support/i);
+  assert.match(privateAiPage, /href="\/further\/#architecture-blueprint"/);
+
+  assert.match(operationsPage, /Multi-Workflow Build/);
+  assert.match(operationsPage, /scoped after Architecture Blueprint/i);
+  assert.match(operationsPage, /next-business-day support/i);
+  assert.doesNotMatch(operationsPage, /Up to <strong>10 workflows<\/strong>|updates applied by hand, on-site|Priority response on incidents/i);
+
+  assert.ok(
+    yoursPage.indexOf('J-Bot Command Systems') < yoursPage.indexOf('Pulse War Room'),
+    'B2B J-Bot proof should lead ahead of research/family lab builds on /ai/yours/',
+  );
+  assert.match(yoursPage, /href="\/further\/#architecture-blueprint"/);
+  assert.match(yoursPage, /Broader R&amp;D &amp; personal craft in Twilight Labs/);
+});
