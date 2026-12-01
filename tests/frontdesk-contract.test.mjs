@@ -529,6 +529,10 @@ test('Enter Guides hub and freebies keep cross-links, catalog anchors, and page 
   assert.match(guides, /id="desk"/);
   assert.match(guides, /id="cram"/);
   assert.match(guides, /id="netplus"/);
+  assert.match(guides, /href="https:\/\/shop\.twilighttech\.io\/#aplus-bundle"/);
+  assert.match(guides, /href="https:\/\/shop\.twilighttech\.io\/#homelab-to-hired"/);
+  assert.match(guides, /href="https:\/\/shop\.twilighttech\.io\/#from-cert-to-career"/);
+  assert.match(guides, /href="https:\/\/shop\.twilighttech\.io\/#cram"/);
   assert.match(guides, /CompTIA Network\+ Study Guide/);
   assert.match(guides, /href="\/strategy\/"/);
   assert.doesNotMatch(guides, /Five-Page IT Career Roadmap/);
