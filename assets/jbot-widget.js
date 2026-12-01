@@ -197,7 +197,14 @@
     });
     document.querySelectorAll('[data-open-jbot]').forEach(function (button) {
       button.addEventListener('click', function () {
+        var captureLane = button.getAttribute('data-jbot-capture');
         setOpen(root, panel, launcher, true, true);
+        if (captureLane) {
+          window.__jbotPendingCaptureLane = captureLane;
+          document.dispatchEvent(new CustomEvent('twilight:jbot-start-capture', {
+            detail: { lane: captureLane }
+          }));
+        }
       });
     });
     close.addEventListener('click', function () {

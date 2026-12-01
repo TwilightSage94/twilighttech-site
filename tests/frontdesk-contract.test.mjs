@@ -381,6 +381,10 @@ test('Sustain surfaces stay free of legacy emergency SLAs and link directly to l
   assert.doesNotMatch(legacyPage, /1-Hour Emergency Response|4-Hour Response|After-hours emergency support|SOC-lite|Twilight Sentinel — AI Security Platform/i);
   assert.doesNotMatch(servicesPage, /1-Hour Emergency Response|4-Hour Response|After-hours emergency support/i);
   assert.match(siteChat, /href="\/site-chat\/demo\/"/);
+  assert.match(siteChat, /data-open-jbot data-jbot-capture="site-chat"/);
+  assert.match(servicesPage, /data-open-jbot data-jbot-capture="system-care"/);
+  assert.match(widget, /twilight:jbot-start-capture/);
+  assert.match(desk, /twilight:jbot-start-capture/);
   assert.doesNotMatch(contentSource, /https:\/\/twilighttech\.io\/managed-it\//);
   assert.match(contentSource, /https:\/\/twilighttech\.io\/services\/#managed-plans/);
   assert.match(contentSource, /https:\/\/twilighttech\.io\/site-chat\/demo\//);

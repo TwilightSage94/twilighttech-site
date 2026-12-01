@@ -1024,6 +1024,30 @@
         handleText(chat, input, send);
       }
     });
+
+    function startDirectCapture(lane) {
+      if (!lane || uiState.submitting) return;
+      if (uiState.stage === 'name' && uiState.lane === lane) {
+        setInput(input, send, 'Your name...', false);
+        return;
+      }
+      resetState();
+      beginCapture(chat, input, send, ALLOWED_LANES[lane] ? lane : (widget && widget.dataset.jbotDefaultLane) || 'general');
+    }
+
+    document.addEventListener('twilight:jbot-start-capture', function (event) {
+      var detail = event.detail || {};
+      if (detail.lane) {
+        window.__jbotPendingCaptureLane = '';
+        startDirectCapture(detail.lane);
+      }
+    });
+
+    if (window.__jbotPendingCaptureLane) {
+      var pendingLane = window.__jbotPendingCaptureLane;
+      window.__jbotPendingCaptureLane = '';
+      startDirectCapture(pendingLane);
+    }
   }
 
   window.TwilightJBot.initFrontDesk = initFrontDesk;
