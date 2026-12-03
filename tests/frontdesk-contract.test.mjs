@@ -544,3 +544,15 @@ test('Further routes align around Architecture Blueprint gating, hardware-option
   assert.match(yoursPage, /href="\/further\/#architecture-blueprint"/);
   assert.match(yoursPage, /Broader R&amp;D &amp; personal craft in Twilight Labs/);
 });
+
+test('Enter freebies link to /enter/sim/ and roadmap reflects verified 4-page PDF count', () => {
+  const roadmap = readFileSync(resolve(root, 'roadmap/index.html'), 'utf8');
+  const cheat = readFileSync(resolve(root, 'cheat-sheet/index.html'), 'utf8');
+  const homelab = readFileSync(resolve(root, 'homelab-starter/index.html'), 'utf8');
+
+  assert.match(roadmap, /4-page/);
+  assert.doesNotMatch(roadmap, /5-page/i);
+  assert.match(roadmap, /href="\/enter\/sim\/"/);
+  assert.match(cheat, /href="\/enter\/sim\/"/);
+  assert.match(homelab, /href="\/enter\/sim\/"/);
+});
