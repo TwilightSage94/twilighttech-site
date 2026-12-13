@@ -477,3 +477,51 @@ test('Task 3: Evidence export, XSS safety, clipboard fallback, shift switch CTA,
   await new Promise((r) => setTimeout(r, 15));
   assert.match(simReject.byId('evidence-copy-status').textContent, /Download \.md/i);
 });
+
+test('Review Fix Pass: INC-2013 rubric accuracy, readable checklist export, and mobile pill CSS', () => {
+  const sim = mountSimVm();
+  const s2 = sim.api.getShifts().shift2;
+  const rubric = s2.tickets[2].steps[3].rubric;
+
+  // 1. INC-2013 rubric must accept inflected prompt keywords and reject false-positive AD "disabled"
+  assert.equal(
+    rubric.every((r) => r.test.test('AD expired while portal active; blocked access and escalated to IAM.')),
+    true,
+    'Rubric must accept blocked and escalated',
+  );
+  assert.equal(
+    rubric.every((r) => r.test.test('Active Directory expired; refused login and reconciled with Identity team.')),
+    true,
+    'Rubric must accept refused and reconciled',
+  );
+  assert.equal(
+    rubric.every((r) => r.test.test('AD account revoked; held ticket pending reconcile.')),
+    true,
+    'Rubric must accept revoked and reconcile',
+  );
+  assert.equal(
+    rubric[1].test.test('Active Directory is disabled; approved portal access.'),
+    false,
+    'AD state word "disabled" must not falsely pass access-blocked check',
+  );
+
+  // 2. Evidence Notes export must map checklist IDs to human-readable text
+  const st = sim.api.getState();
+  st.answers['shift2:0:2'] = {
+    selected: ['hold_priv', 'route_iam'],
+    correct: true,
+    feedback: 'ok',
+  };
+  const md = sim.api.buildEvidenceMarkdown('shift2');
+  assert.match(md, /Keep jmercer in standard groups/);
+  assert.match(md, /Open a tracked Identity Ops ticket/);
+  assert.doesNotMatch(md, /\bhold_priv\b/);
+  assert.doesNotMatch(md, /\broute_iam\b/);
+
+  // 3. Mobile pill/tab CSS prevents label center-clumping and badge wrapping
+  assert.match(sim.html, /\.shift-pill\{[^}]*text-align:left/);
+  assert.match(sim.html, /\.shift-pill-meta\{[^}]*flex-shrink:0/);
+  assert.match(sim.html, /\.shift-pill-meta\{[^}]*white-space:nowrap/);
+  assert.match(sim.html, /\.sim-tab\{[^}]*text-align:left/);
+  assert.match(sim.html, /\.sim-tab \.dot\{[^}]*flex-shrink:0/);
+});

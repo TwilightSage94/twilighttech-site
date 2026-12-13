@@ -55,18 +55,18 @@
 
 .sim-shell{background:var(--br-navy);border:1px solid var(--br-border);border-radius:16px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.48);font-family:var(--br-body);color:var(--br-text)}
 .shift-bar{display:flex;flex-wrap:wrap;gap:.55rem;padding:.75rem 1.35rem;background:rgba(15,24,48,.75);border-bottom:1px solid var(--br-border)}
-.shift-pill{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .9rem;border-radius:8px;border:1px solid var(--br-border);background:var(--br-navy);color:var(--br-muted);font:600 .76rem var(--br-mono);cursor:pointer;transition:border-color .16s,color .16s,background .16s}
+.shift-pill{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .9rem;border-radius:8px;border:1px solid var(--br-border);background:var(--br-navy);color:var(--br-muted);font:600 .76rem var(--br-mono);text-align:left;cursor:pointer;transition:border-color .16s,color .16s,background .16s}
 .shift-pill:hover{border-color:rgba(249,115,22,.6);color:#fff}
 .shift-pill.active{border-color:var(--br-orange);background:rgba(249,115,22,.16);color:#fff}
-.shift-pill-meta{padding:.12rem .45rem;border-radius:999px;background:rgba(255,255,255,.07);font-size:.68rem;color:var(--br-muted)}
+.shift-pill-meta{flex-shrink:0;white-space:nowrap;padding:.12rem .45rem;border-radius:999px;background:rgba(255,255,255,.07);font-size:.68rem;color:var(--br-muted)}
 .shift-pill.active .shift-pill-meta{background:rgba(249,115,22,.22);color:#FDBA74}
 .sim-topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.35rem;background:var(--br-panel);border-bottom:1px solid var(--br-border)}
 .sim-tabs{display:flex;flex-wrap:wrap;gap:.55rem}
-.sim-tab{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .85rem;border-radius:8px;border:1px solid var(--br-border);background:rgba(11,18,32,.75);color:var(--br-muted);font:600 .76rem var(--br-mono);cursor:pointer;transition:border-color .16s,color .16s,background .16s}
+.sim-tab{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .85rem;border-radius:8px;border:1px solid var(--br-border);background:rgba(11,18,32,.75);color:var(--br-muted);font:600 .76rem var(--br-mono);text-align:left;cursor:pointer;transition:border-color .16s,color .16s,background .16s}
 .sim-tab:hover{border-color:rgba(249,115,22,.55);color:#fff}
 .sim-tab.active{background:rgba(249,115,22,.14);border-color:var(--br-orange);color:#fff}
 .sim-tab.done{border-color:rgba(16,185,129,.45);color:var(--br-text)}
-.sim-tab .dot{width:8px;height:8px;border-radius:50%;background:var(--br-border)}
+.sim-tab .dot{flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--br-border)}
 .sim-tab.active .dot{background:var(--br-orange);box-shadow:0 0 8px var(--br-orange)}
 .sim-tab.done .dot{background:var(--br-green)}
 .sim-score-pill{font:700 .78rem var(--br-mono);color:var(--br-amber);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.32);padding:.42rem .75rem;border-radius:8px}
@@ -1132,8 +1132,8 @@
               sampleNote: 'Active Directory shows contractor tbrooks disabled and expired yesterday while ITSM portal cache still lists Active due to sync drift. Kept app access blocked per authoritative AD record and escalated session revocation and sync reconciliation to Identity Operations.',
               rubric: [
                 { id: 'conflict', label: 'AD expired vs ITSM conflict', test: /\b(ad|active directory|disabled|expired|drift|sync|mismatch|conflict)\b/i },
-                { id: 'blocked', label: 'Access kept blocked', test: /\b(block|deny|denied|hold|held|refus|revok|disabled)\b/i },
-                { id: 'handoff', label: 'Identity Ops / reconciliation escalation', test: /\b(identity|iam|reconcil|escalat|ops|sync)\b/i }
+                { id: 'blocked', label: 'Access kept blocked', test: /\b(block(?:ed|ing|s)?|deny|denied|denying|hold|held|holding|refus(?:e|ed|es|ing)|revok(?:e|ed|es|ing))\b/i },
+                { id: 'handoff', label: 'Identity Ops / reconciliation escalation', test: /\b(identity|iam|reconcil\w*|escalat\w*|ops|sync)\b/i }
               ],
               feedbackGood: 'Audit-ready escalation note. Identity Operations sees the exact system-of-record conflict, confirms zero access was granted, and knows to reconcile ITSM sync.',
               feedbackWarn: 'Tighten your note to hit all three anchors: (1) AD expired/disabled vs ITSM drift, (2) access stayed blocked/held, and (3) Identity Ops sync reconciliation handoff.'
@@ -1843,7 +1843,14 @@
         } else if (st.mode === 'terminal' && ans.input) {
           lines.push('- Diagnostic Command (' + (ans.correct ? 'Pass' : 'Review') + '): ' + ans.input);
         } else if (st.mode === 'checklist' && ans.selected) {
-          lines.push('- Action Plan (' + (ans.correct ? 'Pass' : 'Review') + '): ' + ans.selected.join(', '));
+          var itemLabels = ans.selected.map(function (selId) {
+            var items = st.items || [];
+            for (var idx = 0; idx < items.length; idx++) {
+              if (items[idx].id === selId) return items[idx].text;
+            }
+            return selId;
+          });
+          lines.push('- Action Plan (' + (ans.correct ? 'Pass' : 'Review') + '): ' + itemLabels.join(' | '));
         } else if (typeof ans.choiceIdx === 'number' && st.choices && st.choices[ans.choiceIdx]) {
           lines.push('- ' + (COMP_NAMES[st.key] || st.key) + ' (' + (ans.correct ? 'Pass' : 'Review') + '): ' + st.choices[ans.choiceIdx].text);
         }
