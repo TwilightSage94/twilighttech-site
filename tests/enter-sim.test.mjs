@@ -380,3 +380,100 @@ test('Task 2: Shift 02 exposes 4 full 4-step tickets with working evaluators and
   execBtn.click();
   assert.equal(sim.api.getState().answers['shift2:3:2'].correct, false);
 });
+
+test('Task 3: Evidence export, XSS safety, clipboard fallback, shift switch CTA, and 2-book shop bridge work', async () => {
+  const simOk = mountSimVm({ clipboardMode: 'ok' });
+
+  // Verify static HTML anchors for the 2 matched shop manuals with zero $ prices
+  assert.match(simOk.html, /https:\/\/shop\.twilighttech\.io\/#from-cert-to-career/);
+  assert.match(simOk.html, /https:\/\/shop\.twilighttech\.io\/#build-it-break-it/);
+  assert.match(simOk.html, /From Cert to Career/);
+  assert.match(simOk.html, /Build It, Break It/);
+  assert.match(simOk.html, /target="_blank" rel="noopener"/);
+  assert.doesNotMatch(simOk.html, /\$\s*\d/);
+
+  assert.equal(typeof simOk.api.buildEvidenceMarkdown, 'function');
+  assert.ok(simOk.byId('evidence-preview'), 'Missing #evidence-preview');
+  assert.ok(simOk.byId('btn-copy-evidence'), 'Missing #btn-copy-evidence');
+  assert.ok(simOk.byId('btn-download-evidence'), 'Missing #btn-download-evidence');
+  assert.ok(simOk.byId('evidence-copy-status'), 'Missing #evidence-copy-status');
+  assert.ok(simOk.byId('btn-switch-other-shift'), 'Missing #btn-switch-other-shift');
+
+  // Seed a completed Shift 01 state with XSS payload inside INC-1043 close note
+  const st1 = simOk.api.getState();
+  for (let t = 0; t < 3; t++) {
+    for (let s = 0; s < 4; s++) {
+      st1.answers['shift1:' + t + ':' + s] = { correct: true, feedback: 'ok' };
+    }
+  }
+  const xssNote = '<script>alert(1)</script> Event ID 4740 iPhone cred mgr unlocked BadPwdCount 0';
+  st1.answers['shift1:2:3'] = { note: xssNote, correct: true, feedback: 'ok' };
+  st1.ticketIdx = 2;
+  st1.stepIdx = 3;
+  simOk.api.selectShift('shift1');
+  simOk.byId('sim-tabs').children[2].click();
+  st1.answers['shift1:2:0'] = { choiceIdx: 1, correct: true, feedback: 'ok' };
+  st1.answers['shift1:2:1'] = { choiceIdx: 0, correct: true, feedback: 'ok' };
+  st1.answers['shift1:2:2'] = { choiceIdx: 0, correct: true, feedback: 'ok' };
+  st1.answers['shift1:2:3'] = { note: xssNote, correct: true, feedback: 'ok' };
+  simOk.byId('sim-tabs').children[2].click();
+  simOk.byId('btn-next').click();
+  simOk.byId('btn-next').click();
+  simOk.byId('btn-next').click();
+  simOk.byId('btn-next').click(); // triggers completed = true
+
+  assert.equal(simOk.api.getState().completed, true);
+  assert.equal(simOk.getPlausibleEvents().slice(-1)[0].payload.props.shift, 'shift1');
+  assert.equal(simOk.getPlausibleEvents().slice(-1)[0].payload.props.score, '12/12');
+  assert.equal(simOk.getWaitlistConfig().getDetail(), 'shift=shift1;sim_score=12/12');
+
+  const previewEl = simOk.byId('evidence-preview');
+  assert.equal(previewEl.innerHTML, '', 'Must set #evidence-preview via textContent, never innerHTML');
+  assert.match(previewEl.textContent, /12 \/ 12/);
+  assert.match(previewEl.textContent, /INC-1041/);
+  assert.match(previewEl.textContent, /INC-1043/);
+  assert.ok(previewEl.textContent.includes(xssNote));
+  assert.match(previewEl.textContent, /not an accredited qualification/i);
+  assert.match(simOk.byId('btn-switch-other-shift').textContent, /Shift 02/i);
+
+  // Copy & Download
+  simOk.byId('btn-copy-evidence').click();
+  await new Promise((r) => setTimeout(r, 15));
+  assert.equal(simOk.getCopiedText(), previewEl.textContent);
+  assert.match(simOk.byId('evidence-copy-status').textContent, /copied/i);
+
+  simOk.byId('btn-download-evidence').click();
+  assert.equal(simOk.getDownloads().length, 1);
+  assert.equal(simOk.getDownloads()[0].download, 'twilight-helpdesk-shift1-notes.md');
+
+  // Switch via summary button to Shift 02
+  simOk.byId('btn-switch-other-shift').click();
+  assert.equal(simOk.api.getState().activeShift, 'shift2');
+
+  // Complete Shift 02 -> verify 16 denominator & switch button points back to Shift 01
+  const st2 = simOk.api.getState();
+  for (let t = 0; t < 4; t++) {
+    for (let s = 0; s < 4; s++) {
+      st2.answers['shift2:' + t + ':' + s] = { correct: true, feedback: 'ok' };
+    }
+  }
+  simOk.byId('sim-tabs').children[3].click();
+  simOk.byId('btn-next').click();
+  simOk.byId('btn-next').click();
+  simOk.byId('btn-next').click();
+  simOk.byId('btn-next').click();
+  assert.match(previewEl.textContent, /16 \/ 16/);
+  assert.match(previewEl.textContent, /INC-2014/);
+  assert.match(simOk.byId('btn-switch-other-shift').textContent, /Shift 01/i);
+
+  // Clipboard unavailable / rejecting fallback must not crash
+  const simMissing = mountSimVm({ clipboardMode: 'missing' });
+  simMissing.byId('btn-copy-evidence').click();
+  await new Promise((r) => setTimeout(r, 15));
+  assert.match(simMissing.byId('evidence-copy-status').textContent, /Download \.md/i);
+
+  const simReject = mountSimVm({ clipboardMode: 'reject' });
+  simReject.byId('btn-copy-evidence').click();
+  await new Promise((r) => setTimeout(r, 15));
+  assert.match(simReject.byId('evidence-copy-status').textContent, /Download \.md/i);
+});

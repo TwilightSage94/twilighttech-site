@@ -188,6 +188,16 @@
 .sim-boundary{margin:1.2rem 0 1.6rem;padding:.95rem 1.05rem;border-radius:10px;border-left:3px solid var(--br-amber);background:rgba(245,158,11,.08);color:var(--br-muted);font-size:.82rem;line-height:1.58}
 .sim-boundary strong{color:#fff}
 
+.evidence-card{background:var(--br-panel);border:1px solid var(--br-border);border-radius:14px;padding:1.35rem;margin-bottom:1.5rem}
+.evidence-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.85rem;margin-bottom:.9rem}
+.evidence-head .f-tag{display:block;font:700 .66rem var(--br-mono);color:var(--br-green);text-transform:uppercase;letter-spacing:1px;margin-bottom:.25rem}
+.evidence-head h3{font-family:var(--br-display);font-size:1.15rem;color:#fff;margin:0}
+.evidence-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+.evidence-pre{margin:0;padding:.95rem 1rem;border-radius:10px;border:1px solid var(--br-border);background:#060A14;color:#D1FAE5;font:400 .78rem/1.55 var(--br-mono);white-space:pre-wrap;overflow-x:auto}
+.evidence-status{margin-top:.65rem;font:600 .8rem var(--br-mono);color:var(--br-green);min-height:1.15em}
+
+.shop-bridge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem;margin-bottom:1.5rem}
+
 .waitlist-card{background:linear-gradient(135deg,rgba(15,24,48,.96),rgba(19,30,58,.96));border:1px solid rgba(249,115,22,.42);border-radius:14px;padding:1.4rem;margin-bottom:1.6rem}
 .waitlist-card h3{font-family:var(--br-display);font-size:1.25rem;color:#fff;margin:0 0 .45rem}
 .waitlist-card p{margin:0 0 1rem;color:var(--br-muted);font-size:.9rem;line-height:1.6}
@@ -227,7 +237,7 @@
   .sim-page{padding:6.4rem 0 4.5rem}
   .stage-pills{grid-template-columns:repeat(2,1fr)}
   .summary-hero{grid-template-columns:1fr}
-  .competency-grid,.freebie-grid{grid-template-columns:1fr}
+  .competency-grid,.freebie-grid,.shop-bridge-grid{grid-template-columns:1fr}
   .action-footer .btn-sim{width:100%}
   .shift-bar{padding:.75rem 1rem}
   .shift-pill{width:100%;justify-content:space-between}
@@ -335,9 +345,24 @@
             <strong>Simulated practice boundary:</strong> This scorecard reflects simulated Level 1 practice decisions inside a bounded browser preview. It is not an accredited qualification, certification exam, or verified employment record.
           </div>
 
+          <div class="evidence-card">
+            <div class="evidence-head">
+              <div>
+                <span class="f-tag">Portfolio Artifact // Copy or Save</span>
+                <h3>Hiring-Manager Shift Evidence Notes</h3>
+              </div>
+              <div class="evidence-actions">
+                <button type="button" class="btn-sim btn-sim-sm" id="btn-copy-evidence">Copy Shift Notes</button>
+                <button type="button" class="btn-sim btn-sim-ghost btn-sim-sm" id="btn-download-evidence">Download .md</button>
+              </div>
+            </div>
+            <pre class="evidence-pre" id="evidence-preview"></pre>
+            <div class="evidence-status" id="evidence-copy-status" role="status" aria-live="polite"></div>
+          </div>
+
           <div class="waitlist-card">
             <h3>Want early access to the full 30-ticket Help Desk Simulator?</h3>
-            <p>We are building the full Twilight Role Labs queue—Daily Ticket of the Day, Quick Shift, Full Shift, PBQ command drills, Weakest Skills, and reviewable ticket notes. Drop your email to get notified when early access opens.</p>
+            <p>We are building the full Twilight Role Labs software queue—Daily Ticket of the Day, Quick Shift, Full Shift, PBQ command drills, Weakest Skills, and reviewable ticket notes (linking directly into shop.twilighttech.io when early access opens). Drop your email to get notified first.</p>
             <form class="waitlist-form" id="sim-waitlist-form" novalidate>
               <input type="email" name="email" autocomplete="email" placeholder="you@domain.com" aria-label="Email address for early access" required>
               <input type="text" name="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -347,6 +372,22 @@
             <div class="rm-deliver" id="sim-waitlist-deliver">
               <strong>You are on the early-access list.</strong> While the full 30-ticket simulator is in development, grab the three free Enter guides below or jump into The Break Room Discord to trade troubleshooting notes.
             </div>
+          </div>
+
+          <div class="next-resources-title">Go deeper // Field manuals built for these tickets</div>
+          <div class="shop-bridge-grid">
+            <article class="freebie-card">
+              <span class="f-tag">Field Manual // Shop</span>
+              <h4>From Cert to Career</h4>
+              <p>Bridge exam terms to your first 90 days—30 real tickets, escalation rules, user update wording, and an M365/AD cheat sheet matching Shifts 01 and 02.</p>
+              <a href="https://shop.twilighttech.io/#from-cert-to-career" target="_blank" rel="noopener">Explore From Cert to Career →</a>
+            </article>
+            <article class="freebie-card">
+              <span class="f-tag">Hands-On Labs // Shop</span>
+              <h4>Build It, Break It (Full Manual)</h4>
+              <p>Eighteen practical Windows, Active Directory, networking, and Linux break/fix labs you can run on free software to build interview-ready proof.</p>
+              <a href="https://shop.twilighttech.io/#build-it-break-it" target="_blank" rel="noopener">Explore Build It, Break It →</a>
+            </article>
           </div>
 
           <div class="next-resources-title">Keep building right now // Free Enter resources &amp; community</div>
@@ -378,7 +419,8 @@
           </div>
 
           <div class="action-footer" style="margin-top:1.4rem">
-            <button type="button" class="btn-sim btn-sim-ghost" id="btn-replay-summary">Run the 3-ticket shift again</button>
+            <button type="button" class="btn-sim btn-sim-ghost" id="btn-replay-summary">Run this shift again</button>
+            <button type="button" class="btn-sim btn-sim-ghost" id="btn-switch-other-shift">Try Shift 02: Identity &amp; Traps →</button>
             <a class="btn-sim" href="/enter/">Back to Enter Technology →</a>
           </div>
         </div>
@@ -1246,6 +1288,11 @@
   var elBtnNext = document.getElementById('btn-next');
   var elBtnReset = document.getElementById('btn-reset-shift');
   var elBtnReplay = document.getElementById('btn-replay-summary');
+  var elEvidencePre = document.getElementById('evidence-preview');
+  var elBtnCopyEv = document.getElementById('btn-copy-evidence');
+  var elBtnDlEv = document.getElementById('btn-download-evidence');
+  var elCopyStatus = document.getElementById('evidence-copy-status');
+  var elBtnSwitchShift = document.getElementById('btn-switch-other-shift');
 
   function activeShift() {
     return SHIFTS[state.activeShift] || SHIFTS.shift1;
@@ -1750,6 +1797,61 @@
         '<div class="comp-bar"><i style="width:' + Math.round((val / compDenom) * 100) + '%"></i></div>';
       grid.appendChild(card);
     });
+
+    if (elEvidencePre) {
+      elEvidencePre.textContent = buildEvidenceMarkdown(state.activeShift);
+    }
+    if (elCopyStatus) {
+      elCopyStatus.textContent = '';
+    }
+    if (elBtnSwitchShift) {
+      elBtnSwitchShift.textContent = state.activeShift === 'shift1'
+        ? 'Try Shift 02: Identity & Traps →'
+        : 'Switch to Shift 01: Core L1 →';
+    }
+  }
+
+  function buildEvidenceMarkdown(shiftId) {
+    var targetId = shiftId || state.activeShift;
+    var shift = SHIFTS[targetId] || SHIFTS.shift1;
+    var stats = countStats(targetId);
+    var total = stats.totalSteps || 1;
+    var pct = Math.round((stats.correct / total) * 100);
+    var lines = [
+      '# Twilight Role Labs — Help Desk Shift Evidence Notes',
+      'Shift: ' + shift.label,
+      'Score: ' + stats.correct + ' / ' + stats.totalSteps + ' (' + pct + '%)',
+      ''
+    ];
+    shift.tickets.forEach(function (tk, tIdx) {
+      var tkHits = 0;
+      var tkAnswered = 0;
+      tk.steps.forEach(function (_, sIdx) {
+        var a = state.answers[answerKey(targetId, tIdx, sIdx)];
+        if (a) {
+          tkAnswered++;
+          if (a.correct) tkHits++;
+        }
+      });
+      lines.push('## ' + tk.id + ' — ' + tk.subject + ' (' + tk.category + ')');
+      lines.push('- Step accuracy: ' + tkHits + ' / ' + tk.steps.length + ' (' + tkAnswered + ' answered)');
+      tk.steps.forEach(function (st, sIdx) {
+        var ans = state.answers[answerKey(targetId, tIdx, sIdx)];
+        if (!ans) return;
+        if (st.mode === 'note' && ans.note) {
+          lines.push('- Close Note (' + (ans.correct ? 'Pass' : 'Needs Review') + '): ' + ans.note);
+        } else if (st.mode === 'terminal' && ans.input) {
+          lines.push('- Diagnostic Command (' + (ans.correct ? 'Pass' : 'Review') + '): ' + ans.input);
+        } else if (st.mode === 'checklist' && ans.selected) {
+          lines.push('- Action Plan (' + (ans.correct ? 'Pass' : 'Review') + '): ' + ans.selected.join(', '));
+        } else if (typeof ans.choiceIdx === 'number' && st.choices && st.choices[ans.choiceIdx]) {
+          lines.push('- ' + (COMP_NAMES[st.key] || st.key) + ' (' + (ans.correct ? 'Pass' : 'Review') + '): ' + st.choices[ans.choiceIdx].text);
+        }
+      });
+      lines.push('');
+    });
+    lines.push('Simulated practice boundary: Reflects bounded Level 1 browser practice decisions inside Twilight Role Labs. It is not an accredited qualification, certification exam, or verified employment record.');
+    return lines.join('\n');
   }
 
   function selectShift(shiftId) {
@@ -1810,6 +1912,48 @@
   elBtnReset.addEventListener('click', resetShift);
   elBtnReplay.addEventListener('click', resetShift);
 
+  if (elBtnSwitchShift) {
+    elBtnSwitchShift.addEventListener('click', function () {
+      selectShift(state.activeShift === 'shift1' ? 'shift2' : 'shift1');
+    });
+  }
+
+  if (elBtnCopyEv) {
+    elBtnCopyEv.addEventListener('click', function () {
+      var md = elEvidencePre && elEvidencePre.textContent
+        ? elEvidencePre.textContent
+        : buildEvidenceMarkdown(state.activeShift);
+      if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        Promise.resolve()
+          .then(function () { return navigator.clipboard.writeText(md); })
+          .then(function () {
+            if (elCopyStatus) elCopyStatus.textContent = 'Copied Shift Notes to clipboard.';
+          })
+          .catch(function () {
+            if (elCopyStatus) elCopyStatus.textContent = 'Clipboard unavailable — use Download .md or select and copy above.';
+          });
+      } else if (elCopyStatus) {
+        elCopyStatus.textContent = 'Clipboard unavailable — use Download .md or select and copy above.';
+      }
+    });
+  }
+
+  if (elBtnDlEv) {
+    elBtnDlEv.addEventListener('click', function () {
+      var md = elEvidencePre && elEvidencePre.textContent
+        ? elEvidencePre.textContent
+        : buildEvidenceMarkdown(state.activeShift);
+      var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'twilight-helpdesk-' + state.activeShift + '-notes.md';
+      a.click();
+      if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url);
+      if (elCopyStatus) elCopyStatus.textContent = 'Downloaded ' + a.download + '.';
+    });
+  }
+
   if (window.TwilightLeadMagnet) {
     window.TwilightLeadMagnet.wireForm({
       formId: 'sim-waitlist-form',
@@ -1836,6 +1980,7 @@
     resetShift: resetShift,
     countStats: countStats,
     activeShiftTickets: activeShiftTickets,
+    buildEvidenceMarkdown: buildEvidenceMarkdown,
     getState: function () { return state; },
     getShifts: function () { return SHIFTS; }
   };
