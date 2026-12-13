@@ -240,7 +240,7 @@ test('the mission pages share one accessible shell while preserving stage identi
 
 test('Enter separates available starting points from role environments still in development', () => {
   const page = readFileSync(resolve(root, 'enter/index.html'), 'utf8');
-  assert.match(page, /Practice the work before someone hands you/);
+  assert.match(page, /Hands-on IT labs and a <span>free help desk sim\.<\/span>/);
   assert.match(page, /Available now/);
   assert.match(page, /In development/);
   assert.match(page, /Selected · not yet live/);
@@ -341,10 +341,10 @@ test('managed plans and one-time fixes share one service desk', () => {
   const legacyPage = readFileSync(resolve(root, 'managed-it/index.html'), 'utf8');
 
   assert.match(page, /id="managed-plans"/);
-  assert.match(page, /Choose the depth of <span class="ac">operating care\.<\/span>/);
+  assert.match(page, /Support <span class="ac">plans\.<\/span>/);
   assert.match(page, /Essentials, Secure, and Sentinel increase the level/);
   assert.match(page, /id="one-time-services"/);
-  assert.match(page, /Pay for the fix, <span class="ac">not a subscription<\/span>/);
+  assert.match(page, /Flat-fee fixes <span class="ac">without a retainer\.<\/span>/);
   assert.match(page, /id="svc-menu"/);
   assert.match(legacyPage, /url=\/services\/#managed-plans/);
   assert.match(legacyPage, /location\.replace\('\/services\/#managed-plans'\)/);
@@ -354,7 +354,7 @@ test('Sustain opens as an operations floor before presenting the service catalog
   const page = readFileSync(resolve(root, 'services/index.html'), 'utf8');
 
   assert.match(page, /Stage 02 \/\/ Sustain Technology/);
-  assert.match(page, /Keep the business running <span class="steady">after the handoff\.<\/span>/);
+  assert.match(page, /Managed IT and <span class="steady">Microsoft 365 cleanup\.<\/span>/);
   assert.match(page, /class="continuity-board reveal"/);
   assert.match(page, /Identity[\s\S]*Controlled/);
   assert.match(page, /Endpoints[\s\S]*Accounted for/);
