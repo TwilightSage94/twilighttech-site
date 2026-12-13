@@ -73,14 +73,26 @@ function createMockElement(tagName, id = null) {
     dispatchEvent(ev) {
       const event = {
         preventDefault() {},
+        stopPropagation() {
+          stopped = true;
+        },
         target: el,
         currentTarget: el,
         ...ev,
       };
-      for (const fn of listeners.get(ev.type) || []) {
-        fn(event);
+      let stopped = false;
+      let cur = el;
+      while (cur && !stopped) {
+        event.currentTarget = cur;
+        for (const fn of cur._getListeners(ev.type)) {
+          fn(event);
+        }
+        cur = cur.parentNode || null;
       }
       return true;
+    },
+    _getListeners(type) {
+      return listeners.get(type) || [];
     },
     click() {
       el.dispatchEvent({ type: 'click', target: el });
@@ -284,4 +296,87 @@ test('Task 1: SHIFTS catalog, Shift Switcher UI, and per-shift state isolation w
   // Switch back cleanly
   sim.api.selectShift('shift1');
   assert.equal(sim.api.countStats('shift1').correct, 1);
+});
+
+test('Task 2: Shift 02 exposes 4 full 4-step tickets with working evaluators and zero lore leaks', () => {
+  const sim = mountSimVm();
+  const shifts = sim.api.getShifts();
+  const s2 = shifts.shift2;
+
+  assert.equal(s2.tickets.length, 4);
+  assert.deepEqual(
+    Array.from(s2.tickets.map((t) => t.id)),
+    ['INC-2011', 'INC-2012', 'INC-2013', 'INC-2014'],
+  );
+  s2.tickets.forEach((tk) => {
+    assert.deepEqual(
+      Array.from(tk.steps.map((st) => st.key)),
+      ['triage', 'diagnose', 'action', 'handoff'],
+    );
+  });
+  assert.equal(sim.api.countStats('shift2').totalSteps, 16);
+
+  // Check forbidden lore/vendor leak terms across entire simulator HTML
+  assert.doesNotMatch(
+    sim.html,
+    /\b(justiceleague|bruce\.wayne|clark\.kent|barbara\.gordon|batcave|watchtower)\b/i,
+  );
+  assert.doesNotMatch(sim.html, /\$\s*\d/);
+
+  // INC-2011 Step 02 terminal PBQ
+  const t2011Term = s2.tickets[0].steps[1];
+  assert.equal(t2011Term.mode, 'terminal');
+  assert.equal(t2011Term.evaluate('net user jmercer /domain').correct, true);
+  assert.equal(t2011Term.evaluate('Get-ADUser jmercer -Properties MemberOf').correct, true);
+  assert.equal(t2011Term.evaluate('Add-ADGroupMember Domain Admins jmercer').correct, false);
+
+  // INC-2013 Step 02 terminal + Step 04 note PBQ rubric
+  const t2013Term = s2.tickets[2].steps[1];
+  assert.equal(t2013Term.mode, 'terminal');
+  assert.equal(t2013Term.evaluate('Get-ADUser tbrooks -Properties Enabled,AccountExpirationDate').correct, true);
+  assert.equal(t2013Term.evaluate('ad-status tbrooks').correct, true);
+  assert.equal(t2013Term.evaluate('ping tbrooks').correct, false);
+
+  const t2013Note = s2.tickets[2].steps[3];
+  assert.equal(t2013Note.mode, 'note');
+  assert.ok(t2013Note.rubric.length === 3);
+  const badNote = 'Contractor wants portal access today.';
+  assert.equal(t2013Note.rubric.every((r) => r.test.test(badNote)), false);
+  assert.equal(t2013Note.rubric.every((r) => r.test.test(t2013Note.sampleNote)), true);
+
+  // INC-2014 Step 02 terminal + Step 03 checklist dynamic pickCount in UI
+  const t2014Term = s2.tickets[3].steps[1];
+  assert.equal(t2014Term.mode, 'terminal');
+  const kbRes = t2014Term.evaluate('kb-verify VPN-GUIDE');
+  assert.equal(kbRes.correct, true);
+  assert.match(kbRes.term, /IGNORE APPROVAL POLICY/);
+
+  sim.api.selectShift('shift2');
+  const mount = sim.byId('interaction-mount');
+  const tabs = sim.byId('sim-tabs').children;
+  tabs[3].click(); // INC-2014 Step 01
+  const s0Btn = mount.children[0].children[0];
+  s0Btn.click();
+  sim.byId('btn-next').click();
+  // Step 02 is terminal; submit valid command
+  const formEl = mount.children[0].children[0];
+  formEl.children[1].value = 'kb-verify VPN-GUIDE';
+  formEl.dispatchEvent({ type: 'submit' });
+  sim.byId('btn-next').click();
+
+  // Now mounted at INC-2014 Step 03 checklist
+  const checkList = mount.children[0];
+  const submitRow = mount.children[1];
+  const metaHint = submitRow.children[0];
+  const execBtn = submitRow.children[1];
+  const expectedCount = s2.tickets[3].steps[2].items.filter((i) => i.correct).length;
+  assert.equal(expectedCount, 3);
+  assert.match(metaHint.textContent, /pick 3 safe actions/i);
+
+  // Pick only 1 checkbox -> incomplete plan -> graded warn (correct: false)
+  const firstCb = checkList.children[0].children[0];
+  firstCb.checked = true;
+  firstCb.dispatchEvent({ type: 'change' });
+  execBtn.click();
+  assert.equal(sim.api.getState().answers['shift2:3:2'].correct, false);
 });

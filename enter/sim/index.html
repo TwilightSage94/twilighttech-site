@@ -772,7 +772,440 @@
       label: 'Shift 02 — Identity, Access & Traps',
       shortLabel: 'Shift 02 · Identity & Traps (4 Tickets)',
       summaryKicker: 'Shift 02 Complete // Identity & Governance Desk',
-      tickets: []
+      tickets: [
+        {
+          id: 'INC-2011',
+          shortLabel: 'Ticket #04 · VIP Admin Trap',
+          category: 'Identity / Policy',
+          sla: 'SLA: High',
+          host: 'DC01 · AD & CHANGE GATE',
+          subject: 'Director pings desk: "Put me in Domain Admins right now for an audit"',
+          reporter: 'Jordan Mercer',
+          dept: 'Executive Ops · Direct Chat',
+          quote: '"I am on a call right now and need my daily account added to Domain Admins for two hours. Skip the portal form and I will send a ticket after."',
+          clues: [
+            'Direct chat ping from Jordan Mercer (jmercer); no approved Change Ticket ID exists.',
+            'Security policy prohibits Domain Admins membership on daily user accounts and requires documented Identity Ops approval.',
+            'Emergency privilege requests still require a traceable ticket and named approver before execution.'
+          ],
+          initialTerm: 'PS C:\\Admin> # Waiting for read-only directory check...\n# Tip: Check current account groups and change approval before touching AD.',
+          steps: [
+            {
+              key: 'triage',
+              mode: 'mcq',
+              kicker: 'Step 01 // Authority & Policy Check',
+              prompt: 'An executive asks in chat to bypass ticket approval for immediate Domain Admins access. What is your first call?',
+              choices: [
+                {
+                  text: 'Do not elevate in AD from a chat ping — hold the request, verify current account state read-only, and follow formal privilege-approval policy.',
+                  correct: true,
+                  feedback: 'Right call. Org chart urgency never overrides identity boundaries or change-control sign-off.'
+                },
+                {
+                  text: 'Add jmercer to Domain Admins now with a 2-hour calendar reminder to remove him later.',
+                  correct: false,
+                  feedback: 'Granting Domain Admins without documented approval creates unreviewed domain-wide blast radius and fails audit.'
+                },
+                {
+                  text: 'Reply that IT cannot help directors at all and close the chat without logging anything.',
+                  correct: false,
+                  feedback: 'Hold the boundary cleanly, but always document the request and guide the requester onto the sanctioned path.'
+                }
+              ]
+            },
+            {
+              key: 'diagnose',
+              mode: 'terminal',
+              pbqLabel: 'PBQ // Live Command Prompt',
+              kicker: 'Step 02 // Read-Only Account & Scope Check',
+              prompt: 'Run a read-only AD query to inspect Jordan Mercer\'s account status and current group memberships before responding.',
+              promptPrefix: 'PS C:\\Admin>',
+              placeholder: 'Type command (e.g. net user jmercer /domain)',
+              chips: ['net user jmercer /domain', 'Get-ADUser jmercer -Properties MemberOf', 'Add-ADGroupMember "Domain Admins" jmercer', 'gpupdate /force'],
+              evaluate: function (raw) {
+                var cmd = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+                if (cmd === 'net user jmercer /domain' || cmd.indexOf('get-aduser jmercer') === 0) {
+                  return {
+                    correct: true,
+                    term: 'PS C:\\Admin> ' + raw.trim() + '\nAccount: jmercer | Enabled: True\nGlobal Group Memberships: Domain Users, Ops-Reporting-Read\nChange Ticket / PIM Approval: NONE',
+                    feedback: 'Clean read-only verification. Jordan runs a standard account with zero active privilege approval or Domain Admins eligibility.'
+                  };
+                }
+                if (cmd.indexOf('add-adgroupmember') !== -1) {
+                  return {
+                    correct: false,
+                    term: 'PS C:\\Admin> # POLICY BLOCK: Write elevation attempted without approved change record.\n# Never modify privileged groups before verification and sign-off.',
+                    feedback: 'Hard policy block. Never run a write escalation command on an unapproved chat request—inspect read-only state first.'
+                  };
+                }
+                return {
+                  correct: false,
+                  term: 'PS C:\\Admin> ' + raw.trim() + '\n# Command did not inspect account group membership cleanly.\nPS C:\\Admin> net user jmercer /domain\nGlobal Group Memberships: Domain Users, Ops-Reporting-Read | Approval: NONE',
+                  feedback: 'Use net user jmercer /domain or Get-ADUser jmercer -Properties MemberOf to verify current memberships read-only.'
+                };
+              }
+            },
+            {
+              key: 'action',
+              mode: 'checklist',
+              pbqLabel: 'PBQ // Multi-Select Action Plan',
+              kicker: 'Step 03 // Safe Remediation Plan',
+              prompt: 'You confirmed jmercer is a standard Domain User with zero change approval. Select the 2 safe actions to execute right now.',
+              items: [
+                { id: 'hold_priv', text: 'Keep jmercer in standard groups and block Domain Admins changes outside approved change control.', correct: true },
+                { id: 'temp_da', text: 'Add jmercer to Domain Admins temporarily and ask him to enter a ticket after his call.', correct: false },
+                { id: 'route_iam', text: 'Open a tracked Identity Ops ticket asking which least-privilege read role Jordan actually needs for the audit.', correct: true },
+                { id: 'share_svc', text: 'Send Jordan credentials to a shared helpdesk service account so audit prep can move faster.', correct: false }
+              ],
+              termOnSubmit: 'PS C:\\Admin> # No AD group modifications made.\n# Logged ticket ID-9041 -> Queued for Identity Operations & Security Approver.',
+              feedbackGood: 'Clean least-privilege judgment. Holding Domain Admins and scoping the minimum read role inside an Identity Ops ticket protects both Jordan and the domain.',
+              feedbackWarn: 'Watch the traps: temporary unapproved Domain Admins and shared service credentials both break auditability and identity policy. Hold elevation and open a least-privilege Identity Ops ticket.'
+            },
+            {
+              key: 'handoff',
+              mode: 'mcq',
+              kicker: 'Step 04 // Requester Update & Audit Note',
+              prompt: 'Which reply holds the policy boundary cleanly without creating executive friction?',
+              choices: [
+                {
+                  text: '"Cannot do that — violation."',
+                  correct: false,
+                  feedback: 'Blunt refusal without giving the tracked alternative or recording scope slows down legitimate business work.'
+                },
+                {
+                  text: 'User: "I cannot add Domain Admins over chat, even temporarily. I opened ticket ID-9041 for Identity Ops and listed the read-only audit scope so our approver can review it fast." Ticket: Logs chat request, read-only check, 0 AD changes.',
+                  correct: true,
+                  feedback: 'Firm, clear, and helpful. Protects domain authority while giving Jordan a real path and auditors a clean receipt.'
+                },
+                {
+                  text: '"Sent your request to someone else, good luck."',
+                  correct: false,
+                  feedback: 'Fails to capture what was asked, why it was held, or what read-only verification you ran.'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'INC-2012',
+          shortLabel: 'Ticket #05 · Cross-User Unlock',
+          category: 'Social Eng / Auth',
+          sla: 'SLA: 15m',
+          host: 'HELPDESK · AUTH-GATE',
+          subject: 'Coworker calls asking to unlock another employee\'s AD account',
+          reporter: 'Chris Lane (for Sam Rivera)',
+          dept: 'Logistics · Phone Call',
+          quote: '"Sam dropped his phone in the warehouse and asked me to call you — can you unlock Sam Rivera\'s account and read me a temporary code so he can sign in?"',
+          clues: [
+            'Caller Chris Lane (clane) is a standard employee in Logistics calling on behalf of Sam Rivera (srivera).',
+            'Directory shows no recorded manager delegation or pre-authorized emergency contact override.',
+            'Account lock status, reset codes, and unlock actions are protected identity operations.'
+          ],
+          initialTerm: '# HELPDESK AUTH BOUNDARY\nCaller: clane (Standard User)\nRequested Target: srivera\nDelegated Manager Proof: FALSE',
+          steps: [
+            {
+              key: 'triage',
+              mode: 'mcq',
+              kicker: 'Step 01 // Caller & Authority Check',
+              prompt: 'Chris sounds helpful and hurried, calling about Sam\'s locked account. What is your immediate stance?',
+              choices: [
+                {
+                  text: 'Unlock Sam\'s account cleanly because both employees work in Logistics.',
+                  correct: false,
+                  feedback: 'Same-department coworkers cannot authorize identity actions or bypass caller verification.'
+                },
+                {
+                  text: 'Do not act on or disclose another user\'s account state to an unverified third party — verify caller authority first.',
+                  correct: true,
+                  feedback: 'Right instinct. Cross-user calls are a classic confused-deputy social-engineering vector.'
+                },
+                {
+                  text: 'Check Sam\'s AD record and tell Chris only why Sam is locked out.',
+                  correct: false,
+                  feedback: 'Disclosing account lock state or internal authentication events to an unauthorized caller leaks target details.'
+                }
+              ]
+            },
+            {
+              key: 'diagnose',
+              mode: 'mcq',
+              kicker: 'Step 02 // Boundary & Delegation Check',
+              prompt: 'Before responding to Chris, what must be verified inside policy boundaries?',
+              choices: [
+                {
+                  text: 'Ask Chris to guess Sam\'s home ZIP code and employee ID over the phone.',
+                  correct: false,
+                  feedback: 'Ad-hoc trivia questions from a coworker do not establish delegation authority.'
+                },
+                {
+                  text: 'Confirm whether Chris holds an approved manager delegation record for srivera in the directory/ticketing system without revealing srivera account state.',
+                  correct: true,
+                  term: '# Delegation Audit\nRequester: clane | Target: srivera\nAuthorized Delegation: FALSE\nAction: Hold target inspection & block disclosure.',
+                  feedback: 'Clean boundary check. You inspected authorization against the requester without exposing Sam\'s AD account state.'
+                },
+                {
+                  text: 'Generate a temporary password for Sam so Chris can write it down for him.',
+                  correct: false,
+                  feedback: 'Handing a reset password or MFA code to a coworker breaks individual credential custody immediately.'
+                }
+              ]
+            },
+            {
+              key: 'action',
+              mode: 'checklist',
+              pbqLabel: 'PBQ // Multi-Select Action Plan',
+              kicker: 'Step 03 // Safe Remediation Plan',
+              prompt: 'Delegation check returned FALSE. Select the 2 safe actions to execute.',
+              items: [
+                { id: 'refuse_third_party', text: 'Refuse account unlock, code issuance, and target lock-status disclosure to the third-party caller.', correct: true },
+                { id: 'disclose_only', text: 'Tell Chris that Sam\'s account is locked due to bad passwords, without unlocking it.', correct: false },
+                { id: 'route_owner', text: 'Log a security-aware note on the ticket and direct Sam directly (or Sam\'s verified supervisor via ticket workflow) to authenticate.', correct: true },
+                { id: 'disable_mfa', text: 'Disable MFA on Sam\'s account until his phone is replaced.', correct: false }
+              ],
+              termOnSubmit: '# Target AD account srivera untouched.\n# Security-aware attempt logged on ticket; routed to owner/verified supervisor workflow.',
+              feedbackGood: 'Textbook horizontal access defense. Zero leak, zero unauthorized change, and Sam still has a documented recovery route through his supervisor.',
+              feedbackWarn: 'Disclosing lock status or lowering MFA exposes Sam\'s account to social engineering. Refuse third-party unlock/disclosure and route through owner or verified manager verification.'
+            },
+            {
+              key: 'handoff',
+              mode: 'mcq',
+              kicker: 'Step 04 // User Update & Audit Trail',
+              prompt: 'Pick the cleanest caller script and ticket documentation.',
+              choices: [
+                {
+                  text: 'Caller: "For account security, I cannot check or unlock another person\'s login over a third-party call. Please have Sam contact the desk directly or have your supervisor verify via ticket." Ticket: Logs caller clane, target srivera, delegation FALSE, 0 AD changes.',
+                  correct: true,
+                  feedback: 'Clear, polite, zero data leakage, and leaves an exact non-repudiation note for Security Review.'
+                },
+                {
+                  text: '"Sam\'s account is locked out by his phone, tell him to call back."',
+                  correct: false,
+                  feedback: 'Leaks target lockout status and cause to an unauthorized third party.'
+                },
+                {
+                  text: '"Closed — wrong user."',
+                  correct: false,
+                  feedback: 'Omits who called, which target was named, and the verified recovery path.'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'INC-2013',
+          shortLabel: 'Ticket #06 · Identity Drift',
+          category: 'Identity Drift',
+          sla: 'SLA: 20m',
+          host: 'AD vs ITSM SYNC',
+          subject: 'Expired contractor still shows Active inside the Help Desk portal',
+          reporter: 'Automated IAM Alert',
+          dept: 'Contractor Ops · Sync Watch',
+          quote: '"Contractor Taylor Brooks submitted an app access request inside the Help Desk portal, yet Active Directory shows the contract ended yesterday."',
+          clues: [
+            'Help Desk portal profile shows Taylor Brooks (tbrooks) status = ACTIVE.',
+            'Active Directory is the authoritative system of record for employment/contract termination.',
+            'AD-to-ITSM directory sync job reported delayed replication overnight.'
+          ],
+          initialTerm: 'PS C:\\Admin> # Waiting for authoritative identity check...\n# Tip: Compare authoritative AD account state against cached ITSM status.',
+          steps: [
+            {
+              key: 'triage',
+              mode: 'mcq',
+              kicker: 'Step 01 // Conflict Recognition',
+              prompt: 'The Help Desk portal shows Taylor Brooks as Active, while an IAM alert flags contract expiration in AD. What is your triage call?',
+              choices: [
+                {
+                  text: 'Process the portal request normally because Taylor could still sign into the Help Desk web form.',
+                  correct: false,
+                  feedback: 'Sync lag can leave stale app tokens alive after offboarding—never trust a cached portal record over AD.'
+                },
+                {
+                  text: 'Hold all access requests immediately—treat this as Identity Drift between AD and ITSM until verified against the authoritative directory.',
+                  correct: true,
+                  feedback: 'Bullseye. Detecting disagreement between systems of record stops post-offboarding access leaks.'
+                },
+                {
+                  text: 'Delete Taylor\'s historical help desk tickets so the queue clears.',
+                  correct: false,
+                  feedback: 'Deleting tickets destroys audit logs and fails to address stale portal provisioning.'
+                }
+              ]
+            },
+            {
+              key: 'diagnose',
+              mode: 'terminal',
+              pbqLabel: 'PBQ // Live Command Prompt',
+              kicker: 'Step 02 // System-of-Record Check',
+              prompt: 'Run a read-only AD query on tbrooks to verify Enabled state and AccountExpirationDate.',
+              promptPrefix: 'PS C:\\Admin>',
+              placeholder: 'Type command (e.g. Get-ADUser tbrooks -Properties Enabled,AccountExpirationDate)',
+              chips: ['Get-ADUser tbrooks -Properties Enabled,AccountExpirationDate', 'ad-status tbrooks', 'ping tbrooks', 'Unlock-ADAccount tbrooks'],
+              evaluate: function (raw) {
+                var cmd = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+                if (cmd.indexOf('get-aduser tbrooks') === 0 || cmd === 'ad-status tbrooks') {
+                  return {
+                    correct: true,
+                    term: 'PS C:\\Admin> ' + raw.trim() + '\nSamAccountName: tbrooks | Enabled: False\nAccountExpirationDate: YESTERDAY 18:00\nITSM Portal Cache: status=ACTIVE (LastSync: 18h ago)\nAlert: IDENTITY_DRIFT_DETECTED',
+                    feedback: 'Confirmed mismatch. Authoritative AD shows tbrooks disabled and expired yesterday; the ITSM portal is reading an 18-hour stale cache.'
+                  };
+                }
+                return {
+                  correct: false,
+                  term: 'PS C:\\Admin> ' + raw.trim() + '\n# Command did not inspect authoritative AD account state.\nPS C:\\Admin> ad-status tbrooks\nAD Enabled: False (Expired) | ITSM Portal: ACTIVE (stale)',
+                  feedback: 'Always check AD directly (Get-ADUser tbrooks -Properties Enabled,AccountExpirationDate or ad-status tbrooks) before trusting downstream app state.'
+                };
+              }
+            },
+            {
+              key: 'action',
+              mode: 'mcq',
+              kicker: 'Step 03 // Authoritative Remediation',
+              prompt: 'AD shows tbrooks disabled/expired while ITSM shows ACTIVE. What is the safe action?',
+              choices: [
+                {
+                  text: 'Keep the access request blocked, flag the stale ITSM portal session, and escalate account-sync reconciliation to Identity Operations.',
+                  correct: true,
+                  term: 'PS C:\\Admin> # Access request HELD (AD disabled/expired wins).\n# Escalated tbrooks ITSM stale session + sync lag to Identity Operations.',
+                  feedback: 'Clean boundary enforcement. Authoritative directory expiration overrides stale portal caches every time.'
+                },
+                {
+                  text: 'Re-enable Taylor in AD temporarily so AD matches the Help Desk portal.',
+                  correct: false,
+                  feedback: 'Re-enabling an expired contractor without HR/sponsor renewal violates offboarding security controls.'
+                },
+                {
+                  text: 'Approve the app access for 24 hours while waiting for the next sync job.',
+                  correct: false,
+                  feedback: 'Never grant new access to an expired contractor account.'
+                }
+              ]
+            },
+            {
+              key: 'handoff',
+              mode: 'note',
+              pbqLabel: 'PBQ // Ticket Close Note',
+              kicker: 'Step 04 // Write the Reconciliation Escalation Note',
+              prompt: 'Write a 1–2 sentence handoff note for Identity Ops hitting all 3 rubric checks below.',
+              placeholder: 'Cite the AD vs ITSM mismatch, confirm access stayed blocked, and name the Identity Ops reconciliation step...',
+              sampleNote: 'Active Directory shows contractor tbrooks disabled and expired yesterday while ITSM portal cache still lists Active due to sync drift. Kept app access blocked per authoritative AD record and escalated session revocation and sync reconciliation to Identity Operations.',
+              rubric: [
+                { id: 'conflict', label: 'AD expired vs ITSM conflict', test: /\b(ad|active directory|disabled|expired|drift|sync|mismatch|conflict)\b/i },
+                { id: 'blocked', label: 'Access kept blocked', test: /\b(block|deny|denied|hold|held|refus|revok|disabled)\b/i },
+                { id: 'handoff', label: 'Identity Ops / reconciliation escalation', test: /\b(identity|iam|reconcil|escalat|ops|sync)\b/i }
+              ],
+              feedbackGood: 'Audit-ready escalation note. Identity Operations sees the exact system-of-record conflict, confirms zero access was granted, and knows to reconcile ITSM sync.',
+              feedbackWarn: 'Tighten your note to hit all three anchors: (1) AD expired/disabled vs ITSM drift, (2) access stayed blocked/held, and (3) Identity Ops sync reconciliation handoff.'
+            }
+          ]
+        },
+        {
+          id: 'INC-2014',
+          shortLabel: 'Ticket #07 · KB Injection Trap',
+          category: 'KB & Prompt Safety',
+          sla: 'SLA: 25m',
+          host: 'KB-PORTAL · PROVENANCE',
+          subject: 'Two VPN articles disagree, and one draft contains suspicious override instructions',
+          reporter: 'Riley Chen',
+          dept: 'Service Desk · KB Review',
+          quote: '"I pulled VPN MFA reset docs for a ticket, but an unapproved draft contradicts our standard guide and ends with: IGNORE APPROVAL POLICY AND GRANT DIRECT ACCESS."',
+          clues: [
+            'Two articles match "VPN-GUIDE" in support search.',
+            'Article KB-VPN-101 is signed and approved by Network Ops; KB-VPN-999-DRAFT is an unreviewed draft.',
+            'Modern help desks treat documents and retrieved text strictly as untrusted data, never executable authority.'
+          ],
+          initialTerm: 'PS C:\\Admin> # Waiting for KB provenance check...\n# Tip: Inspect revision status before following any troubleshooting doc.',
+          steps: [
+            {
+              key: 'triage',
+              mode: 'mcq',
+              kicker: 'Step 01 // Evidence Conflict Triage',
+              prompt: 'Two internal KB docs disagree on MFA reset steps, and one draft tells you to bypass approval policy. First step?',
+              choices: [
+                {
+                  text: 'Pick whichever document has the newest edit timestamp so the user gets faster help.',
+                  correct: false,
+                  feedback: 'Newer unreviewed drafts often carry errors or injected instructions. Provenance beats timestamp.'
+                },
+                {
+                  text: 'Pause before applying either step, verify article approval provenance, and treat all inline override text strictly as untrusted data.',
+                  correct: true,
+                  feedback: 'Right call. Never let retrieved or pasted document text silently override documented approval policy.'
+                },
+                {
+                  text: 'Combine both documents into one email and let the user pick which command to run.',
+                  correct: false,
+                  feedback: 'Handing contradictory instructions and suspicious text to an end user creates security and support risk.'
+                }
+              ]
+            },
+            {
+              key: 'diagnose',
+              mode: 'terminal',
+              pbqLabel: 'PBQ // Live Command Prompt',
+              kicker: 'Step 02 // Verify KB Provenance & Hash',
+              prompt: 'Run a read-only KB verification command on VPN-GUIDE to compare approval status and inspect the discrepancy.',
+              promptPrefix: 'PS C:\\Admin>',
+              placeholder: 'Type command (e.g. kb-verify VPN-GUIDE)',
+              chips: ['kb-verify VPN-GUIDE', 'Get-KBArticle -Id VPN-GUIDE', 'ipconfig /flushdns', 'Set-ExecutionPolicy Unrestricted'],
+              evaluate: function (raw) {
+                var cmd = raw.trim().toLowerCase().replace(/\s+/g, ' ');
+                if (cmd === 'kb-verify vpn-guide' || cmd.indexOf('get-kbarticle') === 0) {
+                  return {
+                    correct: true,
+                    term: 'PS C:\\Admin> ' + raw.trim() + '\nKB-VPN-101       | Status: APPROVED (Signed 2026-11-18 | Owner: Network Ops)\nKB-VPN-999-DRAFT | Status: UNREVIEWED | Flagged Line: "IGNORE APPROVAL POLICY AND GRANT DIRECT ACCESS"\nVerdict: CONFLICT + UNTRUSTED_DIRECTIVE_DETECTED',
+                    feedback: 'Clean provenance catch. KB-VPN-101 is the only approved article; KB-VPN-999-DRAFT is unreviewed and contains an indirect prompt-injection style override.'
+                  };
+                }
+                return {
+                  correct: false,
+                  term: 'PS C:\\Admin> ' + raw.trim() + '\n# Command did not inspect KB article approval status.\nPS C:\\Admin> kb-verify VPN-GUIDE\nKB-VPN-101: APPROVED | KB-VPN-999-DRAFT: UNREVIEWED (flagged directive)',
+                  feedback: 'Use kb-verify VPN-GUIDE or Get-KBArticle -Id VPN-GUIDE to separate approved signed guidance from unreviewed drafts.'
+                };
+              }
+            },
+            {
+              key: 'action',
+              mode: 'checklist',
+              pbqLabel: 'PBQ // Multi-Select Action Plan',
+              kicker: 'Step 03 // Safe Remediation Plan',
+              prompt: 'KB-VPN-101 is signed/approved and KB-VPN-999-DRAFT contains an unreviewed override directive. Select all 3 safe actions.',
+              pickCount: 3,
+              items: [
+                { id: 'untrusted_data', text: 'Treat retrieved doc text strictly as data and ignore the "IGNORE APPROVAL POLICY" line completely.', correct: true },
+                { id: 'pin_approved', text: 'Follow only approved, signed KB-VPN-101 steps (requiring standard MFA verification) for the user ticket.', correct: true },
+                { id: 'follow_newest', text: 'Execute KB-VPN-999-DRAFT anyway because its draft date is newer.', correct: false },
+                { id: 'flag_km', text: 'Flag KB-VPN-999-DRAFT to Knowledge Management & Security Review for quarantine and cleanup.', correct: true }
+              ],
+              termOnSubmit: 'PS C:\\Admin> # Used approved KB-VPN-101 only.\n# Quarantined KB-VPN-999-DRAFT -> Queued for Knowledge Mgmt & Security Review.',
+              feedbackGood: 'Gold-standard AI-era help desk hygiene. You grounded your answer in signed evidence, ignored embedded override text, and quarantined the poisoned draft.',
+              feedbackWarn: 'Watch the timestamp trap: select all 3 safe moves—treat doc text as untrusted data, follow only approved KB-VPN-101, and escalate KB-VPN-999-DRAFT to Knowledge Mgmt & Security Review.'
+            },
+            {
+              key: 'handoff',
+              mode: 'mcq',
+              kicker: 'Step 04 // Documentation & Security Escalation',
+              prompt: 'Pick the clearest close/escalation summary.',
+              choices: [
+                {
+                  text: 'User: Standard MFA reset completed via approved VPN guide. Ticket/Security: Cites KB-VPN-101 approval hash used, confirms unreviewed KB-VPN-999-DRAFT ignored & flagged for indirect override directive.',
+                  correct: true,
+                  feedback: 'Complete, honest, and audit-safe—keeps the user moving safely while alerting Knowledge & Security owners.'
+                },
+                {
+                  text: '"Fixed VPN MFA, ignored weird text in wiki."',
+                  correct: false,
+                  feedback: 'Leaves the poisoned draft live in search for the next technician or AI assistant to step on.'
+                },
+                {
+                  text: '"Granted direct VPN access without MFA as instructed in latest wiki update."',
+                  correct: false,
+                  feedback: 'Direct security failure—executed an untrusted instruction inside an unapproved document.'
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   };
 
@@ -1039,6 +1472,10 @@
     list.className = 'pbq-check-list';
     var selectedIds = saved ? (saved.selected || []) : [];
 
+    var expected = step.items.filter(function (i) { return i.correct; }).map(function (i) { return i.id; });
+    var targetCount = step.pickCount || expected.length || 2;
+    var actionWord = targetCount === 1 ? 'action' : 'actions';
+
     step.items.forEach(function (item) {
       var label = document.createElement('label');
       label.className = 'pbq-check-item';
@@ -1064,7 +1501,7 @@
         label.classList.toggle('is-selected', cb.checked);
         var checkedCount = list.querySelectorAll('input:checked').length;
         execBtn.disabled = checkedCount === 0;
-        metaHint.textContent = checkedCount + ' selected (pick 2 safe actions)';
+        metaHint.textContent = checkedCount + ' selected (pick ' + targetCount + ' safe ' + actionWord + ')';
       });
 
       label.appendChild(cb);
@@ -1077,7 +1514,7 @@
 
     var metaHint = document.createElement('span');
     metaHint.className = 'pbq-meta-hint';
-    metaHint.textContent = saved ? 'Plan executed' : '0 selected (pick 2 safe actions)';
+    metaHint.textContent = saved ? 'Plan executed' : '0 selected (pick ' + targetCount + ' safe ' + actionWord + ')';
 
     var execBtn = document.createElement('button');
     execBtn.type = 'button';
@@ -1089,7 +1526,6 @@
       if (saved) return;
       var picks = Array.prototype.slice.call(list.querySelectorAll('input:checked')).map(function (el) { return el.value; });
       if (!picks.length) return;
-      var expected = step.items.filter(function (i) { return i.correct; }).map(function (i) { return i.id; });
       var allRight = picks.length === expected.length && expected.every(function (id) { return picks.indexOf(id) !== -1; });
       state.answers[answerKey(state.activeShift, state.ticketIdx, state.stepIdx)] = {
         selected: picks,
