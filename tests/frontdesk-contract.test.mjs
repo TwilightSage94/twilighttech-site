@@ -556,3 +556,33 @@ test('Enter freebies link to /enter/sim/ and roadmap reflects verified 4-page PD
   assert.match(cheat, /href="\/enter\/sim\/"/);
   assert.match(homelab, /href="\/enter\/sim\/"/);
 });
+
+test('Labs workshop and sibling pages keep plain-English headings and current persona metadata', () => {
+  const workshop = readFileSync(resolve(root, 'labs/workshop/index.html'), 'utf8');
+  const about = readFileSync(resolve(root, 'about/index.html'), 'utf8');
+  const guides = readFileSync(resolve(root, 'guides/index.html'), 'utf8');
+  const roadmap = readFileSync(resolve(root, 'roadmap/index.html'), 'utf8');
+  const siteChat = readFileSync(resolve(root, 'site-chat/index.html'), 'utf8');
+  const privateAi = readFileSync(resolve(root, 'ai/index.html'), 'utf8');
+
+  assert.match(workshop, /AI Drafting Workshop/);
+  assert.match(workshop, /Three specialized assistants, one review queue/);
+  assert.match(workshop, /knows she is an AI/);
+  assert.doesNotMatch(workshop, /knows he's an AI|Mini's progress|runs the MSP work|SYSTEM: TWILIGHT \/\/ ONLINE/i);
+
+  assert.match(about, /Practical IT training, stable business systems/);
+  assert.doesNotMatch(about, /somewhere to go/i);
+
+  assert.match(guides, /Pick your current stage/);
+  assert.match(guides, /Pick the study pack for your goal/);
+  assert.doesNotMatch(guides, /Find your next rung|Choose the outcome, not the inventory/i);
+
+  assert.match(roadmap, /What to build before applying for your first IT job/);
+  assert.doesNotMatch(roadmap, /The map before the territory/i);
+
+  assert.match(siteChat, /Guided website chat that qualifies leads and answers questions\./);
+  assert.doesNotMatch(siteChat, /Blocks the foolishness|Your website should do more than sit there/i);
+
+  assert.match(privateAi, /Get <span class="ag">cited answers\./);
+  assert.match(privateAi, /Built for confidential <span class="am">client documents\./);
+});
