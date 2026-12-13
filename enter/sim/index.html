@@ -54,6 +54,12 @@
 .sim-status-row .pill-live{color:var(--br-green);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);padding:.16rem .55rem;border-radius:999px;font:700 .68rem var(--br-mono);letter-spacing:.8px;text-transform:uppercase}
 
 .sim-shell{background:var(--br-navy);border:1px solid var(--br-border);border-radius:16px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.48);font-family:var(--br-body);color:var(--br-text)}
+.shift-bar{display:flex;flex-wrap:wrap;gap:.55rem;padding:.75rem 1.35rem;background:rgba(15,24,48,.75);border-bottom:1px solid var(--br-border)}
+.shift-pill{display:inline-flex;align-items:center;gap:.55rem;padding:.5rem .9rem;border-radius:8px;border:1px solid var(--br-border);background:var(--br-navy);color:var(--br-muted);font:600 .76rem var(--br-mono);cursor:pointer;transition:border-color .16s,color .16s,background .16s}
+.shift-pill:hover{border-color:rgba(249,115,22,.6);color:#fff}
+.shift-pill.active{border-color:var(--br-orange);background:rgba(249,115,22,.16);color:#fff}
+.shift-pill-meta{padding:.12rem .45rem;border-radius:999px;background:rgba(255,255,255,.07);font-size:.68rem;color:var(--br-muted)}
+.shift-pill.active .shift-pill-meta{background:rgba(249,115,22,.22);color:#FDBA74}
 .sim-topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.35rem;background:var(--br-panel);border-bottom:1px solid var(--br-border)}
 .sim-tabs{display:flex;flex-wrap:wrap;gap:.55rem}
 .sim-tab{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .85rem;border-radius:8px;border:1px solid var(--br-border);background:rgba(11,18,32,.75);color:var(--br-muted);font:600 .76rem var(--br-mono);cursor:pointer;transition:border-color .16s,color .16s,background .16s}
@@ -223,6 +229,8 @@
   .summary-hero{grid-template-columns:1fr}
   .competency-grid,.freebie-grid{grid-template-columns:1fr}
   .action-footer .btn-sim{width:100%}
+  .shift-bar{padding:.75rem 1rem}
+  .shift-pill{width:100%;justify-content:space-between}
 }
 </style>
 </head>
@@ -257,13 +265,17 @@
         </div>
         <aside class="sim-status-card" aria-label="Preview environment details">
           <div class="sim-status-row"><span>Role track</span><strong>L1 IT Support Desk</strong></div>
-          <div class="sim-status-row"><span>Mode</span><span class="pill-live">3-Ticket + PBQ</span></div>
+          <div class="sim-status-row"><span>Mode</span><span class="pill-live">2 Shifts · 7 Tickets</span></div>
           <div class="sim-status-row"><span>Scoring engine</span><strong>Deterministic rules</strong></div>
-          <div class="sim-status-row"><span>Full 30-ticket lab</span><strong>In development</strong></div>
+          <div class="sim-status-row"><span>Full 30-ticket lab</span><strong>Early access open</strong></div>
         </aside>
       </header>
 
       <div class="sim-shell" id="sim-app">
+        <div class="shift-bar" id="shift-bar" role="tablist" aria-label="Available help desk shifts">
+          <button type="button" class="shift-pill active" id="shift-btn-shift1" data-shift-id="shift1" role="tab" aria-selected="true"><span>Shift 01 · Core L1 (3 Tickets)</span><span class="shift-pill-meta" id="shift-meta-shift1">0 / 3</span></button>
+          <button type="button" class="shift-pill" id="shift-btn-shift2" data-shift-id="shift2" role="tab" aria-selected="false"><span>Shift 02 · Identity &amp; Traps (4 Tickets)</span><span class="shift-pill-meta" id="shift-meta-shift2">0 / 4</span></button>
+        </div>
         <div class="sim-topbar">
           <div class="sim-tabs" role="tablist" aria-label="Shift tickets" id="sim-tabs"></div>
           <div class="sim-score-pill" id="sim-score-pill">Score: 0 / 12</div>
@@ -307,7 +319,7 @@
         <div class="sim-summary" id="sim-summary">
           <div class="summary-hero">
             <div>
-              <div class="summary-kicker">Shift Complete // Reviewable Breakdown</div>
+              <div class="summary-kicker" id="summary-kicker">Shift Complete // Reviewable Breakdown</div>
               <h2 class="summary-title" id="summary-headline">Solid Level 1 shift.</h2>
               <p class="summary-sub" id="summary-sub">Here is how your decisions landed across triage, diagnostics, safe remediation, and user communication.</p>
             </div>
@@ -415,7 +427,13 @@
   var APIPA_TERM = 'C:\\Users\\epark> ipconfig /all\n\nWireless LAN adapter Wi-Fi:\n   DHCP Enabled. . . . . . . . . : Yes\n   Autoconfiguration IPv4 Address: 169.254.48.19(Preferred)\n   Subnet Mask . . . . . . . . . : 255.255.0.0\n   Default Gateway . . . . . . . : \n   DHCP Server . . . . . . . . . : (none)';
   var DNS_FIX_TERM = 'C:\\Users\\mbell> ipconfig /flushdns\nSuccessfully flushed the DNS Resolver Cache.\nC:\\Users\\mbell> nslookup google.com 10.20.0.54\nName:    google.com\nAddresses: 142.250.190.78\n# Primary DNS 10.20.0.53 down; secondary 10.20.0.54 healthy.';
 
-  var TICKETS = [
+  var SHIFTS = {
+    shift1: {
+      id: 'shift1',
+      label: 'Shift 01 — Core L1 Desk',
+      shortLabel: 'Shift 01 · Core L1 (3 Tickets)',
+      summaryKicker: 'Shift Complete // Reviewable Breakdown',
+      tickets: [
     {
       id: 'INC-1041',
       shortLabel: 'Ticket #01 · APIPA',
@@ -747,15 +765,30 @@
         }
       ]
     }
-  ];
+      ]
+    },
+    shift2: {
+      id: 'shift2',
+      label: 'Shift 02 — Identity, Access & Traps',
+      shortLabel: 'Shift 02 · Identity & Traps (4 Tickets)',
+      summaryKicker: 'Shift 02 Complete // Identity & Governance Desk',
+      tickets: []
+    }
+  };
 
   var state = {
+    activeShift: 'shift1',
     ticketIdx: 0,
     stepIdx: 0,
     answers: {},
     completed: false
   };
 
+  var elShiftBar = document.getElementById('shift-bar');
+  var elShiftBtn1 = document.getElementById('shift-btn-shift1');
+  var elShiftBtn2 = document.getElementById('shift-btn-shift2');
+  var elShiftMeta1 = document.getElementById('shift-meta-shift1');
+  var elShiftMeta2 = document.getElementById('shift-meta-shift2');
   var elTabs = document.getElementById('sim-tabs');
   var elScorePill = document.getElementById('sim-score-pill');
   var elProgress = document.getElementById('sim-progress-fill');
@@ -781,42 +814,93 @@
   var elBtnReset = document.getElementById('btn-reset-shift');
   var elBtnReplay = document.getElementById('btn-replay-summary');
 
-  function answerKey(tIdx, sIdx) {
-    return tIdx + ':' + sIdx;
+  function activeShift() {
+    return SHIFTS[state.activeShift] || SHIFTS.shift1;
   }
 
-  function countStats() {
+  function activeShiftTickets() {
+    return activeShift().tickets || [];
+  }
+
+  function answerKey(shiftId, tIdx, sIdx) {
+    return shiftId + ':' + tIdx + ':' + sIdx;
+  }
+
+  function countStats(shiftId) {
+    var targetId = shiftId || state.activeShift;
+    var shift = SHIFTS[targetId] || SHIFTS.shift1;
+    var tickets = shift.tickets || [];
+    var totalSteps = 0;
     var totalAnswered = 0;
     var totalCorrect = 0;
     var byComp = { triage: 0, diagnose: 0, action: 0, handoff: 0 };
-    for (var t = 0; t < TICKETS.length; t++) {
-      for (var s = 0; s < TICKETS[t].steps.length; s++) {
-        var ans = state.answers[answerKey(t, s)];
+    for (var t = 0; t < tickets.length; t++) {
+      for (var s = 0; s < tickets[t].steps.length; s++) {
+        totalSteps++;
+        var ans = state.answers[answerKey(targetId, t, s)];
         if (ans) {
           totalAnswered++;
           if (ans.correct) {
             totalCorrect++;
-            byComp[TICKETS[t].steps[s].key]++;
+            byComp[tickets[t].steps[s].key]++;
           }
         }
       }
     }
-    return { answered: totalAnswered, correct: totalCorrect, byComp: byComp };
+    return {
+      totalSteps: totalSteps,
+      answered: totalAnswered,
+      correct: totalCorrect,
+      byComp: byComp,
+      ticketsCount: tickets.length
+    };
   }
 
-  function isTicketDone(tIdx) {
-    for (var s = 0; s < TICKETS[tIdx].steps.length; s++) {
-      if (!state.answers[answerKey(tIdx, s)]) return false;
+  function isTicketDone(shiftId, tIdx) {
+    var shift = SHIFTS[shiftId];
+    if (!shift || !shift.tickets[tIdx]) return false;
+    var steps = shift.tickets[tIdx].steps;
+    for (var s = 0; s < steps.length; s++) {
+      if (!state.answers[answerKey(shiftId, tIdx, s)]) return false;
     }
     return true;
   }
 
+  function countDoneTickets(shiftId) {
+    var shift = SHIFTS[shiftId];
+    if (!shift) return 0;
+    var done = 0;
+    for (var t = 0; t < shift.tickets.length; t++) {
+      if (isTicketDone(shiftId, t)) done++;
+    }
+    return done;
+  }
+
+  function renderShiftBar() {
+    if (elShiftBtn1) {
+      var on1 = state.activeShift === 'shift1';
+      elShiftBtn1.className = 'shift-pill' + (on1 ? ' active' : '');
+      elShiftBtn1.setAttribute('aria-selected', on1 ? 'true' : 'false');
+    }
+    if (elShiftBtn2) {
+      var on2 = state.activeShift === 'shift2';
+      elShiftBtn2.className = 'shift-pill' + (on2 ? ' active' : '');
+      elShiftBtn2.setAttribute('aria-selected', on2 ? 'true' : 'false');
+    }
+    if (elShiftMeta1) {
+      elShiftMeta1.textContent = countDoneTickets('shift1') + ' / ' + SHIFTS.shift1.tickets.length;
+    }
+    if (elShiftMeta2) {
+      elShiftMeta2.textContent = countDoneTickets('shift2') + ' / ' + (SHIFTS.shift2.tickets.length || 4);
+    }
+  }
+
   function renderTabs() {
     elTabs.innerHTML = '';
-    TICKETS.forEach(function (tk, idx) {
+    activeShiftTickets().forEach(function (tk, idx) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'sim-tab' + (!state.completed && state.ticketIdx === idx ? ' active' : '') + (isTicketDone(idx) ? ' done' : '');
+      btn.className = 'sim-tab' + (!state.completed && state.ticketIdx === idx ? ' active' : '') + (isTicketDone(state.activeShift, idx) ? ' done' : '');
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', (!state.completed && state.ticketIdx === idx) ? 'true' : 'false');
       btn.dataset.ticketIdx = String(idx);
@@ -828,7 +912,7 @@
   function renderTerm(ticket) {
     var output = ticket.initialTerm;
     for (var s = 0; s <= state.stepIdx; s++) {
-      var ans = state.answers[answerKey(state.ticketIdx, s)];
+      var ans = state.answers[answerKey(state.activeShift, state.ticketIdx, s)];
       if (ans) {
         if (ans.term) {
           output = ans.term;
@@ -859,7 +943,7 @@
       btn.innerHTML = '<span class="choice-key">' + letters[idx] + '</span><span>' + ch.text + '</span>';
       btn.addEventListener('click', function () {
         if (btn.disabled) return;
-        state.answers[answerKey(state.ticketIdx, state.stepIdx)] = {
+        state.answers[answerKey(state.activeShift, state.ticketIdx, state.stepIdx)] = {
           choiceIdx: idx,
           correct: Boolean(ch.correct),
           feedback: ch.feedback,
@@ -938,7 +1022,7 @@
         return;
       }
       var res = step.evaluate(val);
-      state.answers[answerKey(state.ticketIdx, state.stepIdx)] = {
+      state.answers[answerKey(state.activeShift, state.ticketIdx, state.stepIdx)] = {
         input: val,
         correct: Boolean(res.correct),
         feedback: res.feedback,
@@ -1007,7 +1091,7 @@
       if (!picks.length) return;
       var expected = step.items.filter(function (i) { return i.correct; }).map(function (i) { return i.id; });
       var allRight = picks.length === expected.length && expected.every(function (id) { return picks.indexOf(id) !== -1; });
-      state.answers[answerKey(state.ticketIdx, state.stepIdx)] = {
+      state.answers[answerKey(state.activeShift, state.ticketIdx, state.stepIdx)] = {
         selected: picks,
         correct: allRight,
         feedback: allRight ? step.feedbackGood : step.feedbackWarn,
@@ -1088,7 +1172,7 @@
       if (txt.length < 15) return;
       var hits = evaluateRubric(txt);
       var allHit = hits === step.rubric.length;
-      state.answers[answerKey(state.ticketIdx, state.stepIdx)] = {
+      state.answers[answerKey(state.activeShift, state.ticketIdx, state.stepIdx)] = {
         note: txt,
         correct: allHit,
         feedback: allHit ? step.feedbackGood : step.feedbackWarn
@@ -1107,10 +1191,18 @@
   }
 
   function renderWorkspace() {
-    var stats = countStats();
-    elScorePill.textContent = 'Score: ' + stats.correct + ' / 12';
-    elProgress.style.width = Math.round((stats.answered / 12) * 100) + '%';
+    var tickets = activeShiftTickets();
+    var stats = countStats(state.activeShift);
+    elScorePill.textContent = 'Score: ' + stats.correct + ' / ' + stats.totalSteps;
+    elProgress.style.width = (stats.totalSteps ? Math.round((stats.answered / stats.totalSteps) * 100) : 0) + '%';
+    renderShiftBar();
     renderTabs();
+
+    if (!tickets.length) {
+      elWorkspace.style.display = 'none';
+      elSummary.classList.remove('show');
+      return;
+    }
 
     if (state.completed) {
       elWorkspace.style.display = 'none';
@@ -1122,9 +1214,9 @@
     elWorkspace.style.display = '';
     elSummary.classList.remove('show');
 
-    var ticket = TICKETS[state.ticketIdx];
+    var ticket = tickets[state.ticketIdx];
     var step = ticket.steps[state.stepIdx];
-    var saved = state.answers[answerKey(state.ticketIdx, state.stepIdx)];
+    var saved = state.answers[answerKey(state.activeShift, state.ticketIdx, state.stepIdx)];
 
     elMeta.innerHTML =
       '<span class="ticket-id">' + ticket.id + '</span>' +
@@ -1147,7 +1239,7 @@
     elStagePills.innerHTML = '';
     STAGE_LABELS.forEach(function (label, idx) {
       var div = document.createElement('div');
-      var done = Boolean(state.answers[answerKey(state.ticketIdx, idx)]);
+      var done = Boolean(state.answers[answerKey(state.activeShift, state.ticketIdx, idx)]);
       div.className = 'stage-pill' + (idx === state.stepIdx ? ' current' : (done ? ' done' : ''));
       div.textContent = label;
       elStagePills.appendChild(div);
@@ -1175,7 +1267,7 @@
       elFeedbackBody.textContent = saved.feedback || '';
       elBtnNext.disabled = false;
       var isLastStep = state.stepIdx === ticket.steps.length - 1;
-      var isLastTicket = state.ticketIdx === TICKETS.length - 1;
+      var isLastTicket = state.ticketIdx === tickets.length - 1;
       if (isLastStep && isLastTicket) elBtnNext.textContent = 'View shift scorecard →';
       else if (isLastStep) elBtnNext.textContent = 'Next ticket →';
       else elBtnNext.textContent = 'Next step →';
@@ -1189,16 +1281,19 @@
   }
 
   function renderSummary(stats) {
-    var pct = Math.round((stats.correct / 12) * 100);
-    document.getElementById('summary-score-num').textContent = stats.correct + ' / 12';
+    var total = stats.totalSteps || 1;
+    var pct = Math.round((stats.correct / total) * 100);
+    var kickerEl = document.getElementById('summary-kicker');
+    if (kickerEl) kickerEl.textContent = activeShift().summaryKicker || 'Shift Complete // Reviewable Breakdown';
+    document.getElementById('summary-score-num').textContent = stats.correct + ' / ' + stats.totalSteps;
     document.getElementById('summary-score-pct').textContent = pct + '% accuracy';
 
     var headline = document.getElementById('summary-headline');
     var sub = document.getElementById('summary-sub');
-    if (stats.correct >= 10) {
+    if (pct >= 80) {
       headline.textContent = 'Desk-ready instincts on this shift.';
       sub.textContent = 'You separated symptoms from root cause, checked read-only evidence before changing settings, and documented cleanly.';
-    } else if (stats.correct >= 7) {
+    } else if (pct >= 55) {
       headline.textContent = 'Solid foundation—tighten a few L1 habits.';
       sub.textContent = 'You caught the core technical issues. Review the steps where a shortcut or missing detail tripped you up, then run the shift again.';
     } else {
@@ -1206,6 +1301,7 @@
       sub.textContent = 'Real help desk work rewards checking facts before acting and documenting cleanly. Grab the free guides below and take another pass.';
     }
 
+    var compDenom = stats.ticketsCount || 1;
     var grid = document.getElementById('competency-grid');
     grid.innerHTML = '';
     COMP_KEYS.forEach(function (k) {
@@ -1214,10 +1310,26 @@
       card.className = 'comp-card';
       card.innerHTML =
         '<span>' + COMP_NAMES[k] + '</span>' +
-        '<strong>' + val + ' / 3</strong>' +
-        '<div class="comp-bar"><i style="width:' + Math.round((val / 3) * 100) + '%"></i></div>';
+        '<strong>' + val + ' / ' + compDenom + '</strong>' +
+        '<div class="comp-bar"><i style="width:' + Math.round((val / compDenom) * 100) + '%"></i></div>';
       grid.appendChild(card);
     });
+  }
+
+  function selectShift(shiftId) {
+    if (!SHIFTS[shiftId]) return;
+    state.activeShift = shiftId;
+    state.ticketIdx = 0;
+    state.stepIdx = 0;
+    state.completed = false;
+    renderWorkspace();
+  }
+
+  if (elShiftBtn1) {
+    elShiftBtn1.addEventListener('click', function () { selectShift('shift1'); });
+  }
+  if (elShiftBtn2) {
+    elShiftBtn2.addEventListener('click', function () { selectShift('shift2'); });
   }
 
   elTabs.addEventListener('click', function (ev) {
@@ -1230,26 +1342,31 @@
   });
 
   elBtnNext.addEventListener('click', function () {
-    var ticket = TICKETS[state.ticketIdx];
+    var tickets = activeShiftTickets();
+    var ticket = tickets[state.ticketIdx];
+    if (!ticket) return;
     if (state.stepIdx < ticket.steps.length - 1) {
       state.stepIdx++;
-    } else if (state.ticketIdx < TICKETS.length - 1) {
+    } else if (state.ticketIdx < tickets.length - 1) {
       state.ticketIdx++;
       state.stepIdx = 0;
     } else {
       state.completed = true;
       if (typeof window.plausible === 'function') {
-        var st = countStats();
-        window.plausible('HelpDeskSimComplete', { props: { score: st.correct + '/12' } });
+        var st = countStats(state.activeShift);
+        window.plausible('HelpDeskSimComplete', { props: { shift: state.activeShift, score: st.correct + '/' + st.totalSteps } });
       }
     }
     renderWorkspace();
   });
 
   function resetShift() {
+    var prefix = state.activeShift + ':';
+    Object.keys(state.answers).forEach(function (k) {
+      if (k.indexOf(prefix) === 0) delete state.answers[k];
+    });
     state.ticketIdx = 0;
     state.stepIdx = 0;
-    state.answers = {};
     state.completed = false;
     renderWorkspace();
   }
@@ -1272,11 +1389,20 @@
       unavailableNotice: 'Early-access signup is temporarily unavailable — email james@twilighttech.io or join The Break Room Discord below.',
       fallbackNotice: 'We could not confirm your signup receipt right now — email james@twilighttech.io or join The Break Room Discord below.',
       getDetail: function () {
-        var st = countStats();
-        return 'sim_score=' + st.correct + '/12';
+        var st = countStats(state.activeShift);
+        return 'shift=' + state.activeShift + ';sim_score=' + st.correct + '/' + st.totalSteps;
       }
     });
   }
+
+  window.__ENTER_SIM_API__ = {
+    selectShift: selectShift,
+    resetShift: resetShift,
+    countStats: countStats,
+    activeShiftTickets: activeShiftTickets,
+    getState: function () { return state; },
+    getShifts: function () { return SHIFTS; }
+  };
 
   renderWorkspace();
 })();
