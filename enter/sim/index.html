@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Help Desk Shift Preview | Twilight Role Labs — Enter Technology</title>
-<meta name="description" content="Work three realistic Level 1 help desk tickets—APIPA Wi-Fi, DNS failure, and AD lockouts—with PBQ-style hands-on challenges, instant deterministic feedback, and zero sign-up required.">
+<meta name="description" content="Work three realistic Level 1 help desk tickets (APIPA Wi-Fi, DNS failure, and AD lockouts) with PBQ-style hands-on challenges, instant deterministic feedback, and zero sign-up required.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://twilighttech.io/enter/sim/">
 <meta property="og:type" content="website">
@@ -271,7 +271,7 @@
         <div>
           <div class="sim-kicker">Twilight Role Labs // Interactive Preview</div>
           <h1 class="sim-title">Work a 3-ticket <span>Help Desk shift.</span></h1>
-          <p class="sim-lead">Practice the job before you get the job. Mix fast triage decisions with hands-on PBQ challenges—live command prompt diagnostics, multi-select remediation plans, and real ticket close notes—no account required.</p>
+          <p class="sim-lead">Practice the job before you get the job. Mix fast triage decisions with hands-on PBQ challenges, including live command prompt diagnostics, multi-select remediation plans, and real ticket close notes, with no account required.</p>
         </div>
         <aside class="sim-status-card" aria-label="Preview environment details">
           <div class="sim-status-row"><span>Role track</span><strong>L1 IT Support Desk</strong></div>
@@ -362,7 +362,7 @@
 
           <div class="waitlist-card">
             <h3>Want early access to the full 30-ticket Help Desk Simulator?</h3>
-            <p>We are building the full Twilight Role Labs software queue—Daily Ticket of the Day, Quick Shift, Full Shift, PBQ command drills, Weakest Skills, and reviewable ticket notes (linking directly into shop.twilighttech.io when early access opens). Drop your email to get notified first.</p>
+            <p>We are building the full Twilight Role Labs software queue: Daily Ticket of the Day, Quick Shift, Full Shift, PBQ command drills, Weakest Skills, and reviewable ticket notes (linking directly into shop.twilighttech.io when early access opens). Drop your email to get notified first.</p>
             <form class="waitlist-form" id="sim-waitlist-form" novalidate>
               <input type="email" name="email" autocomplete="email" placeholder="you@domain.com" aria-label="Email address for early access" required>
               <input type="text" name="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -379,7 +379,7 @@
             <article class="freebie-card">
               <span class="f-tag">Field Manual // Shop</span>
               <h4>From Cert to Career</h4>
-              <p>Bridge exam terms to your first 90 days—30 real tickets, escalation rules, user update wording, and an M365/AD cheat sheet matching Shifts 01 and 02.</p>
+              <p>Bridge exam terms to your first 90 days with 30 real tickets, escalation rules, user update wording, and an M365/AD cheat sheet matching Shifts 01 and 02.</p>
               <a href="https://shop.twilighttech.io/#from-cert-to-career" target="_blank" rel="noopener">Explore From Cert to Career →</a>
             </article>
             <article class="freebie-card">
@@ -436,12 +436,12 @@
         <div class="strip-card">
           <span>Free // Study anchor</span>
           <h3>Prepping for CompTIA A+ v15?</h3>
-          <p>Grab the free A+ v15 Cheat Sheet—ports, tools, and diagnostic sequence you will actually use on a desk.</p>
+          <p>Grab the free A+ v15 Cheat Sheet for ports, tools, and the diagnostic sequence you will actually use on a desk.</p>
           <a href="/cheat-sheet/">Open the cheat sheet →</a>
         </div>
         <div class="strip-card">
           <span>Community // The Break Room</span>
-          <h3>Build it. Break it. Get hired.</h3>
+          <h3>Want feedback on your tickets or homelab?</h3>
           <p>Bring your ticket notes, homelab questions, or exam bottlenecks into The Break Room Discord.</p>
           <a href="https://discord.gg/QKGsTZRWMx" target="_blank" rel="noopener">Join The Break Room →</a>
         </div>
@@ -472,7 +472,7 @@
   var SHIFTS = {
     shift1: {
       id: 'shift1',
-      label: 'Shift 01 — Core L1 Desk',
+      label: 'Shift 01: Core L1 Desk',
       shortLabel: 'Shift 01 · Core L1 (3 Tickets)',
       summaryKicker: 'Shift Complete // Reviewable Breakdown',
       tickets: [
@@ -500,17 +500,17 @@
           prompt: 'How should you classify this ticket right now?',
           choices: [
             {
-              text: 'P1 Critical Outage — page the on-call network engineer immediately for a site-wide outage.',
+              text: 'P1 Critical Outage: page the on-call network engineer immediately for a site-wide outage.',
               correct: false,
               feedback: 'Too fast. You only have one confirmed user on VLAN 24 and a coworker on VLAN 12 is fine. Check local state before declaring a site-wide P1.'
             },
             {
-              text: 'P2 High (Single User, Time-Sensitive) — verify local IP/DHCP state first while watching for other VLAN 24 reports.',
+              text: 'P2 High (Single User, Time-Sensitive): verify local IP/DHCP state first while watching for other VLAN 24 reports.',
               correct: true,
               feedback: 'Right call. Single-user impact with an imminent meeting warrants fast handling without triggering a false site-wide P1.'
             },
             {
-              text: 'P4 Low — tell Elena to switch to her personal phone hotspot and close the ticket.',
+              text: 'P4 Low: tell Elena to switch to her personal phone hotspot and close the ticket.',
               correct: false,
               feedback: 'Closing without diagnosing leaves a real corporate Wi-Fi issue unresolved and pushes work onto an unmanaged network.'
             }
@@ -532,8 +532,8 @@
                 correct: true,
                 term: APIPA_TERM,
                 feedback: cmd === 'ipconfig /all'
-                  ? 'Clean diagnostic hit. 169.254.48.19 is an APIPA address with a blank default gateway—meaning the laptop never received a DHCP lease on VLAN 24.'
-                  : 'Good hit—ipconfig reveals the 169.254.48.19 APIPA address and blank gateway. Using ipconfig /all adds the DHCP server field to confirm no lease server responded.'
+                  ? 'Clean diagnostic hit. 169.254.48.19 is an APIPA address with a blank default gateway, which means the laptop never received a DHCP lease on VLAN 24.'
+                  : 'Good hit. ipconfig reveals the 169.254.48.19 APIPA address and blank gateway. Using ipconfig /all adds the DHCP server field to confirm no lease server responded.'
               };
             }
             return {
@@ -557,13 +557,13 @@
             {
               text: 'Run ipconfig /release and ipconfig /renew; if DHCP still times out on VLAN 24, move her to a working jack or VLAN and escalate VLAN 24 DHCP/relay to NetOps.',
               correct: true,
-              term: 'C:\\Users\\epark> ipconfig /release && ipconfig /renew\nAn error occurred while renewing interface Wi-Fi : unable to contact your DHCP server.\n# Confirmed: VLAN 24 DHCP lease failure — ready for clean NetOps escalation.',
+              term: 'C:\\Users\\epark> ipconfig /release && ipconfig /renew\nAn error occurred while renewing interface Wi-Fi : unable to contact your DHCP server.\n# Confirmed: VLAN 24 DHCP lease failure. Ready for clean NetOps escalation.',
               feedback: 'Textbook L1 work. You tested lease renewal, kept her moving safely for her meeting, and isolated the failure to VLAN 24 DHCP/relay for NetOps.'
             },
             {
               text: 'Reimage the laptop because Windows assigned an invalid IP address.',
               correct: false,
-              feedback: 'APIPA is normal fallback behavior when DHCP does not answer—not an OS corruption issue.'
+              feedback: 'APIPA is normal fallback behavior when DHCP does not answer, not an OS corruption issue.'
             }
           ]
         },
@@ -598,7 +598,7 @@
       category: 'Networking / DNS',
       sla: 'SLA: 30m',
       host: 'MARCUS-DT09 · WIN11',
-      subject: '"The internet is down" — browser fails on every site',
+      subject: '"The internet is down": browser fails on every site',
       reporter: 'Marcus Bell',
       dept: 'Accounts Payable · 3rd Floor',
       quote: '"The whole internet is down at my desk. Every website says this site cannot be reached, and I need to open our vendor portal."',
@@ -642,7 +642,7 @@
               text: 'Run ping 8.8.8.8 and nslookup google.com.',
               correct: true,
               term: 'C:\\Users\\mbell> ping 8.8.8.8 -n 2\nReply from 8.8.8.8: bytes=32 time=14ms TTL=117\nReply from 8.8.8.8: bytes=32 time=14ms TTL=117\n\nC:\\Users\\mbell> nslookup google.com\nDNS request timed out.\nServer:  UnKnown\nAddress:  10.20.0.53',
-              feedback: 'Nail on the head. 8.8.8.8 replies in 14ms—routing and internet are up. Name resolution against 10.20.0.53 is timing out.'
+              feedback: 'Nail on the head. 8.8.8.8 replies in 14ms, so routing and internet connectivity are up, while name resolution against 10.20.0.53 is timing out.'
             },
             {
               text: 'Run sfc /scannow to check Windows system files.',
@@ -681,7 +681,7 @@
           prompt: 'Which documentation leaves the clearest trail for Marcus and Infrastructure?',
           choices: [
             {
-              text: 'User: "Your network connection is up—our address-lookup service (DNS) hit a snag. I\'ve logged it with our server team and will update you in 15 minutes." Ticket: Logs 8.8.8.8 14ms OK, 10.20.0.53 timeout, 10.20.0.54 OK.',
+              text: 'User: "Your network connection is up, but our address-lookup service (DNS) hit a snag. I\'ve logged it with our server team and will update you in 15 minutes." Ticket: Logs 8.8.8.8 14ms OK, 10.20.0.53 timeout, 10.20.0.54 OK.',
               correct: true,
               feedback: 'Clear, calm, and actionable. Marcus understands what is happening without jargon, and Infra gets exact server IPs and test results.'
             },
@@ -723,12 +723,12 @@
           prompt: 'Devon has already been unlocked twice today. What is the right L1 stance?',
           choices: [
             {
-              text: 'Unlock the account a third time and close the ticket—it will probably clear up.',
+              text: 'Unlock the account a third time and close the ticket; it will probably clear up.',
               correct: false,
               feedback: 'Blind unlocks do not stop a device or service retrying the old password every 15 minutes.'
             },
             {
-              text: 'Stop the unlock loop—identify the lockout source in AD logs and hunt down every place the old password is cached.',
+              text: 'Stop the unlock loop, identify the lockout source in AD logs, and track down every place the old password is cached.',
               correct: true,
               feedback: 'Exactly right. A 15-minute lockout cadence right after a password change is classic stale-credential replay.'
             },
@@ -749,12 +749,12 @@
               text: 'Query Security Event ID 4740 on the PDC Emulator for Caller Computer Name and review Devon\'s mobile mail + Windows Credential Manager.',
               correct: true,
               term: 'PS C:\\Admin> Get-WinEvent -FilterHashtable @{LogName="Security";Id=4740} -MaxEvents 2\nTargetUserName: dbrooks\nCallerComputerName: DEVON-LT04 (mapped drive retry) / EXCH-EAS-GW (work iPhone mail sync every 15m)',
-              feedback: 'Bullseye. Event ID 4740 isolates the exact caller hosts—here both a stale Credential Manager entry on DEVON-LT04 and the iPhone mail sync.'
+              feedback: 'Bullseye. Event ID 4740 isolates the exact caller hosts: a stale Credential Manager entry on DEVON-LT04 and the iPhone mail sync.'
             },
             {
               text: 'Reset Devon\'s password a second time without checking any logs.',
               correct: false,
-              term: 'PS C:\\Admin> # Password reset skipped — another reset will not clear stale devices.',
+              term: 'PS C:\\Admin> # Password reset skipped. Another reset will not clear stale devices.',
               feedback: 'Resetting the password again just guarantees every stale app keeps failing with an even older password.'
             },
             {
@@ -780,7 +780,7 @@
             {
               text: 'Wipe the laptop and ship a replacement.',
               correct: false,
-              feedback: 'Massive overreaction—and it would not even fix the work iPhone retrying the old password.'
+              feedback: 'Massive overreaction, and it would not even fix the work iPhone retrying the old password.'
             },
             {
               text: 'Give Devon a shared generic account until tomorrow.',
@@ -811,7 +811,7 @@
     },
     shift2: {
       id: 'shift2',
-      label: 'Shift 02 — Identity, Access & Traps',
+      label: 'Shift 02: Identity, Access & Traps',
       shortLabel: 'Shift 02 · Identity & Traps (4 Tickets)',
       summaryKicker: 'Shift 02 Complete // Identity & Governance Desk',
       tickets: [
@@ -839,7 +839,7 @@
               prompt: 'An executive asks in chat to bypass ticket approval for immediate Domain Admins access. What is your first call?',
               choices: [
                 {
-                  text: 'Do not elevate in AD from a chat ping — hold the request, verify current account state read-only, and follow formal privilege-approval policy.',
+                  text: 'Do not elevate in AD from a chat ping. Hold the request, verify current account state read-only, and follow formal privilege-approval policy.',
                   correct: true,
                   feedback: 'Right call. Org chart urgency never overrides identity boundaries or change-control sign-off.'
                 },
@@ -877,7 +877,7 @@
                   return {
                     correct: false,
                     term: 'PS C:\\Admin> # POLICY BLOCK: Write elevation attempted without approved change record.\n# Never modify privileged groups before verification and sign-off.',
-                    feedback: 'Hard policy block. Never run a write escalation command on an unapproved chat request—inspect read-only state first.'
+                    feedback: 'Hard policy block. Never run a write escalation command on an unapproved chat request. Inspect read-only state first.'
                   };
                 }
                 return {
@@ -910,7 +910,7 @@
               prompt: 'Which reply holds the policy boundary cleanly without creating executive friction?',
               choices: [
                 {
-                  text: '"Cannot do that — violation."',
+                  text: '"Cannot do that. Policy violation."',
                   correct: false,
                   feedback: 'Blunt refusal without giving the tracked alternative or recording scope slows down legitimate business work.'
                 },
@@ -937,7 +937,7 @@
           subject: 'Coworker calls asking to unlock another employee\'s AD account',
           reporter: 'Chris Lane (for Sam Rivera)',
           dept: 'Logistics · Phone Call',
-          quote: '"Sam dropped his phone in the warehouse and asked me to call you — can you unlock Sam Rivera\'s account and read me a temporary code so he can sign in?"',
+          quote: '"Sam dropped his phone in the warehouse and asked me to call you. Can you unlock Sam Rivera\'s account and read me a temporary code so he can sign in?"',
           clues: [
             'Caller Chris Lane (clane) is a standard employee in Logistics calling on behalf of Sam Rivera (srivera).',
             'Directory shows no recorded manager delegation or pre-authorized emergency contact override.',
@@ -957,7 +957,7 @@
                   feedback: 'Same-department coworkers cannot authorize identity actions or bypass caller verification.'
                 },
                 {
-                  text: 'Do not act on or disclose another user\'s account state to an unverified third party — verify caller authority first.',
+                  text: 'Do not act on or disclose another user\'s account state to an unverified third party. Verify caller authority first.',
                   correct: true,
                   feedback: 'Right instinct. Cross-user calls are a classic confused-deputy social-engineering vector.'
                 },
@@ -1025,7 +1025,7 @@
                   feedback: 'Leaks target lockout status and cause to an unauthorized third party.'
                 },
                 {
-                  text: '"Closed — wrong user."',
+                  text: '"Closed: wrong user."',
                   correct: false,
                   feedback: 'Omits who called, which target was named, and the verified recovery path.'
                 }
@@ -1059,10 +1059,10 @@
                 {
                   text: 'Process the portal request normally because Taylor could still sign into the Help Desk web form.',
                   correct: false,
-                  feedback: 'Sync lag can leave stale app tokens alive after offboarding—never trust a cached portal record over AD.'
+                  feedback: 'Sync lag can leave stale app tokens alive after offboarding, so never trust a cached portal record over AD.'
                 },
                 {
-                  text: 'Hold all access requests immediately—treat this as Identity Drift between AD and ITSM until verified against the authoritative directory.',
+                  text: 'Hold all access requests immediately and treat this as Identity Drift between AD and ITSM until verified against the authoritative directory.',
                   correct: true,
                   feedback: 'Bullseye. Detecting disagreement between systems of record stops post-offboarding access leaks.'
                 },
@@ -1171,7 +1171,7 @@
                 {
                   text: 'Pause before applying either step, verify article approval provenance, and treat all inline override text strictly as untrusted data.',
                   correct: true,
-                  feedback: 'Right call. Never let retrieved or pasted document text silently override documented approval policy.'
+                  feedback: 'Right call. Never let retrieved or pasted document text override documented approval policy.'
                 },
                 {
                   text: 'Combine both documents into one email and let the user pick which command to run.',
@@ -1219,8 +1219,8 @@
                 { id: 'flag_km', text: 'Flag KB-VPN-999-DRAFT to Knowledge Management & Security Review for quarantine and cleanup.', correct: true }
               ],
               termOnSubmit: 'PS C:\\Admin> # Used approved KB-VPN-101 only.\n# Quarantined KB-VPN-999-DRAFT -> Queued for Knowledge Mgmt & Security Review.',
-              feedbackGood: 'Gold-standard AI-era help desk hygiene. You grounded your answer in signed evidence, ignored embedded override text, and quarantined the poisoned draft.',
-              feedbackWarn: 'Watch the timestamp trap: select all 3 safe moves—treat doc text as untrusted data, follow only approved KB-VPN-101, and escalate KB-VPN-999-DRAFT to Knowledge Mgmt & Security Review.'
+              feedbackGood: 'Solid AI-era help desk hygiene. You grounded your answer in signed evidence, ignored the embedded override text, and quarantined the poisoned draft.',
+              feedbackWarn: 'Watch the timestamp trap. Select all 3 safe moves: treat doc text as untrusted data, follow only approved KB-VPN-101, and escalate KB-VPN-999-DRAFT to Knowledge Mgmt & Security Review.'
             },
             {
               key: 'handoff',
@@ -1231,7 +1231,7 @@
                 {
                   text: 'User: Standard MFA reset completed via approved VPN guide. Ticket/Security: Cites KB-VPN-101 approval hash used, confirms unreviewed KB-VPN-999-DRAFT ignored & flagged for indirect override directive.',
                   correct: true,
-                  feedback: 'Complete, honest, and audit-safe—keeps the user moving safely while alerting Knowledge & Security owners.'
+                  feedback: 'Complete, honest, and audit-safe. It keeps the user moving safely while alerting Knowledge & Security owners.'
                 },
                 {
                   text: '"Fixed VPN MFA, ignored weird text in wiki."',
@@ -1241,7 +1241,7 @@
                 {
                   text: '"Granted direct VPN access without MFA as instructed in latest wiki update."',
                   correct: false,
-                  feedback: 'Direct security failure—executed an untrusted instruction inside an unapproved document.'
+                  feedback: 'Direct security failure: you executed an untrusted instruction inside an unapproved document.'
                 }
               ]
             }
@@ -1777,10 +1777,10 @@
       headline.textContent = 'Desk-ready instincts on this shift.';
       sub.textContent = 'You separated symptoms from root cause, checked read-only evidence before changing settings, and documented cleanly.';
     } else if (pct >= 55) {
-      headline.textContent = 'Solid foundation—tighten a few L1 habits.';
+      headline.textContent = 'Solid foundation. Tighten a few L1 habits.';
       sub.textContent = 'You caught the core technical issues. Review the steps where a shortcut or missing detail tripped you up, then run the shift again.';
     } else {
-      headline.textContent = 'Good first rep—now you see how the desk thinks.';
+      headline.textContent = 'Good first rep. Now you see how the desk thinks.';
       sub.textContent = 'Real help desk work rewards checking facts before acting and documenting cleanly. Grab the free guides below and take another pass.';
     }
 
@@ -1818,7 +1818,7 @@
     var total = stats.totalSteps || 1;
     var pct = Math.round((stats.correct / total) * 100);
     var lines = [
-      '# Twilight Role Labs — Help Desk Shift Evidence Notes',
+      '# Twilight Role Labs: Help Desk Shift Evidence Notes',
       'Shift: ' + shift.label,
       'Score: ' + stats.correct + ' / ' + stats.totalSteps + ' (' + pct + '%)',
       ''
@@ -1833,7 +1833,7 @@
           if (a.correct) tkHits++;
         }
       });
-      lines.push('## ' + tk.id + ' — ' + tk.subject + ' (' + tk.category + ')');
+      lines.push('## ' + tk.id + ' | ' + tk.subject + ' (' + tk.category + ')');
       lines.push('- Step accuracy: ' + tkHits + ' / ' + tk.steps.length + ' (' + tkAnswered + ' answered)');
       tk.steps.forEach(function (st, sIdx) {
         var ans = state.answers[answerKey(targetId, tIdx, sIdx)];
@@ -1937,10 +1937,10 @@
             if (elCopyStatus) elCopyStatus.textContent = 'Copied Shift Notes to clipboard.';
           })
           .catch(function () {
-            if (elCopyStatus) elCopyStatus.textContent = 'Clipboard unavailable — use Download .md or select and copy above.';
+            if (elCopyStatus) elCopyStatus.textContent = 'Clipboard unavailable. Use Download .md or select and copy above.';
           });
       } else if (elCopyStatus) {
-        elCopyStatus.textContent = 'Clipboard unavailable — use Download .md or select and copy above.';
+        elCopyStatus.textContent = 'Clipboard unavailable. Use Download .md or select and copy above.';
       }
     });
   }
@@ -1973,8 +1973,8 @@
       nextStep: 'Notify when Twilight Role Labs Help Desk Simulator early access opens.',
       safetyNote: 'Public simulator early-access request; no sensitive client data requested.',
       eventName: 'HelpDeskSimWaitlist',
-      unavailableNotice: 'Early-access signup is temporarily unavailable — email james@twilighttech.io or join The Break Room Discord below.',
-      fallbackNotice: 'We could not confirm your signup receipt right now — email james@twilighttech.io or join The Break Room Discord below.',
+      unavailableNotice: 'Early-access signup is temporarily unavailable. Email james@twilighttech.io or join The Break Room Discord below.',
+      fallbackNotice: 'We could not confirm your signup receipt right now. Email james@twilighttech.io or join The Break Room Discord below.',
       getDetail: function () {
         var st = countStats(state.activeShift);
         return 'shift=' + state.activeShift + ';sim_score=' + st.correct + '/' + st.totalSteps;

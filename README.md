@@ -1,18 +1,14 @@
-# Twilight Technology Site — Public Product & Guided-Intake Platform
+# Twilight Technology Site
 
-> **Technical equivalent:** Twilight Technology's customer-facing product catalog, live AI product demonstration, secure lead-capture workflow, and business acquisition surface.
+Production website for [Twilight Technology](https://twilighttech.io). It covers the company's three public tracks (Enter, Sustain, and Further) along with the live Website Front Desk widget and edge lead-capture flow.
 
-The production website for [Twilight Technology](https://twilighttech.io), presenting the company's products and services through a clear **Enter, Sustain, Further** technology framework.
+## What lives here
 
-## Role in the Twilight ecosystem
+The site holds service pages for managed IT, Microsoft 365 cleanup, Private AI, J-Bot Operations, pre-launch agent access reviews, CompTIA A+ study guides, free homelab resources, and the BreakRoom community.
 
-- **Product catalog** — Explains managed IT, AI, security, guides, community, and customer-facing products.
-- **Live product demonstration** — Shows the Website Front Desk experience instead of merely describing it.
-- **Guided intake** — Routes visitors through approved, page-aware answers and structured next steps.
-- **Secure lead capture** — Uses edge validation and server-side handoff into the business records and notification workflow.
-- **Human handoff** — Keeps customer communication bounded, predictable, and connected to Twilight Technology's real operations.
+Every page also loads the Website Front Desk widget, which serves reviewed public answers from static JSON, routes visitors to the right page or next step, and submits contact notes through Cloudflare Pages Functions with Turnstile verification, rate limiting, and server-side delivery into Google Sheets and Gmail.
 
 ## Front Desk operations
 
-- Front Desk operating guide: `docs/jbot-frontdesk-runbook.md`
-- Front Desk security contract: `docs/jbot-security-rails.md`
+- Operating guide: `docs/jbot-frontdesk-runbook.md`
+- Security contract: `docs/jbot-security-rails.md`

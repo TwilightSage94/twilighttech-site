@@ -270,7 +270,7 @@
       : 'No sensitive files requested in chat.');
 
     return {
-      _subject: 'New ' + shell.productName + ' lead - ' + lead.lane,
+      _subject: 'New ' + shell.productName + ' lead: ' + lead.lane,
       source: shell.widgetLabel,
       name: lead.name,
       email: lead.email,
@@ -766,7 +766,7 @@
     var laneName = ALLOWED_LANES[uiState.lane] || ALLOWED_LANES.general;
     var summary = 'Lane: ' + laneName + ' | Name: ' + uiState.name + ' | Email: ' + uiState.email + ' | Need: ' + uiState.need + ' | Timing: ' + uiState.urgency;
     var card = appendCard(chat, 'lead-card', IS_SYNTHETIC_PREVIEW ? (SYNTHETIC_PREVIEW.confirmationTitle || 'Ready for the synthetic preview') : 'Ready for the desk', summary);
-    appendReceipt(card, IS_SYNTHETIC_PREVIEW ? 'Fictional browser-only data - review before completing the preview' : 'Built from the answers above - review before sending');
+    appendReceipt(card, IS_SYNTHETIC_PREVIEW ? 'Fictional browser-only data. Review before completing the preview.' : 'Built from the answers above. Review before sending.');
     trackEvent('Front Desk Review Reached', { lane: uiState.lane || 'general', page: window.location.pathname });
     var actionRow = addActions(card, [
       { label: IS_SYNTHETIC_PREVIEW ? (SYNTHETIC_PREVIEW.submitLabel || 'Complete synthetic preview') : 'Send desk note', action: 'submit', className: 'primary' },
@@ -836,7 +836,7 @@
       button.textContent = 'Synthetic preview completed';
     });
     var card = appendCard(chat, 'lead-card', SYNTHETIC_PREVIEW.receiptTitle || 'Synthetic preview complete', SYNTHETIC_PREVIEW.receiptCopy || shell.previewCopy || 'Nothing was sent, saved, emailed, or added to a lead system.');
-    appendReceipt(card, 'Browser-only synthetic receipt ' + reference + ' - not a delivery ID');
+    appendReceipt(card, 'Browser-only synthetic receipt ' + reference + ' (not a delivery ID)');
     addActions(card, [{ label: 'Run the demo again', action: 'restart', className: 'primary' }]);
     setStage('done', { status: 'Preview complete', step: 'Nothing was sent' });
     uiState.submitting = false;
@@ -845,7 +845,7 @@
     uiState.need = '';
     uiState.urgency = '';
     uiState.requestId = '';
-    setInput(input, send, 'Preview complete - run it again or ask another question...', true);
+    setInput(input, send, 'Preview complete. Run it again or ask another question...', true);
     persistConversation(chat);
   }
 
@@ -853,7 +853,7 @@
     appendCard(chat, 'lead-card', 'Preview complete', shell.previewCopy || 'The guided flow works. Nothing was sent from this local preview.');
     setStage('done', { status: 'Preview complete', step: 'Nothing was sent' });
     uiState.submitting = false;
-    setInput(input, send, 'Preview complete - choose another lane above...', true);
+    setInput(input, send, 'Preview complete. Choose another lane above...', true);
     persistConversation(chat);
   }
 
@@ -917,7 +917,7 @@
       setStage('done', { status: 'Delivered', step: shell.deliveredStep });
       uiState.submitting = false;
       trackEvent('Front Desk Note Filed', { lane: uiState.lane || 'general', lead_saved: result.lead_saved ? 'yes' : 'no', email_sent: result.email_sent ? 'yes' : 'no' });
-      setInput(input, send, 'Desk note sent - choose another lane above...', true);
+      setInput(input, send, 'Desk note sent. Choose another lane above...', true);
       persistConversation(chat);
     }).catch(function (error) {
       clearTurnstileWidget();
@@ -972,7 +972,7 @@
         askUrgency(chat, input, send);
       } else {
         setStage('need');
-        appendMessage(chat, 'bot', (NEED_PROMPTS[uiState.lane] || NEED_PROMPTS.general) + ' Keep it high-level - no client files, passwords, medical details, or private records.');
+        appendMessage(chat, 'bot', (NEED_PROMPTS[uiState.lane] || NEED_PROMPTS.general) + ' Keep it high-level: no client files, passwords, medical details, or private records.');
         setInput(input, send, 'A short, high-level description...', false);
       }
       return;
@@ -1021,7 +1021,7 @@
         uiState.stage = 'confirm';
         announceState('error', { status: 'Paused', step: 'Review and send again' });
         uiState.submitting = false;
-        var recovery = appendCard(chat, 'link-card', 'Desk note paused', 'The page changed while I was filing. Nothing is lost - use the button below to send it again.');
+        var recovery = appendCard(chat, 'link-card', 'Desk note paused', 'The page changed while I was filing. Nothing is lost; use the button below to send it again.');
         var recoveryRow = addActions(recovery, [{ label: 'Send desk note', action: 'retry', className: 'primary' }]);
         prepareTurnstile(recovery, recoveryRow.querySelector('[data-frontdesk-action="retry"]'));
         setInput(input, send, 'Use the retry button above...', true);
@@ -1046,7 +1046,7 @@
         setInput(input, send, 'Confirm above or start over...', true);
       } else if (uiState.stage === 'done') {
         announceState('done');
-        setInput(input, send, 'Desk note sent - choose another lane above...', true);
+        setInput(input, send, 'Desk note sent. Choose another lane above...', true);
       } else {
         announceState('idle');
       }

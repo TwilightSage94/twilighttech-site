@@ -102,7 +102,7 @@
         'go-live-review': 'At a high level, what system does your agent touch (tickets, SharePoint, CRM) and do you already have a non-production sandbox?',
         'rover': 'Where does your support workflow lose the answer, the context, or the handoff today?',
         'private-ai': 'At a high level, what documents or workflow should Private AI help with?',
-        'site-chat': 'What should the site chat help visitors do - find answers, qualify a need, book, or leave a clean note?',
+        'site-chat': 'What should the site chat help visitors do: find answers, qualify a need, book, or leave a clean note?',
         'system-care': 'What part of the tech setup is causing the most drag right now?',
         'guides': 'What kind of guide or learning help are you looking for?',
         'breakroom': 'What would you like James to know about the BreakRoom?',
@@ -113,7 +113,7 @@
     resources: {
       'go-live-review': {
         title: 'AI Agent Go-Live Access Review',
-        copy: 'Verify connector execution identity, 403 denials, human approval holds, and grounding inheritance in five business days—before an agent touches live workflows.',
+        copy: 'Verify connector execution identity, 403 denials, human approval holds, and grounding inheritance in five business days, before an agent touches live workflows.',
         links: [
           { label: 'See the 4 verification checks', href: 'https://twilighttech.io/further/#go-live-review' },
           { label: 'Inspect Labs engineering proof', href: 'https://labs.twilighttech.io/engineering' }

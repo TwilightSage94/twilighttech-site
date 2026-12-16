@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free: The Roadmap to Break Into IT — Twilight Tech</title>
-<meta name="description" content="Answer 3 questions, get a free 4-page roadmap: what to build to turn a CompTIA cert into real, hireable IT skills — using the laptop you own and software that costs nothing. From Twilight Technology.">
+<title>Free: The Roadmap to Break Into IT | Twilight Tech</title>
+<meta name="description" content="Answer 3 questions and get a free 4-page roadmap showing what to build to turn a CompTIA cert into practical IT skills using the laptop you already own and free software. From Twilight Technology.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://twilighttech.io/roadmap/">
 <meta property="og:type" content="website">
@@ -106,14 +106,14 @@
       <div>
         <div class="rm-eyebrow">Free · From cert to career</div>
         <h1 class="rm-title">The Roadmap to <span class="c">Break</span> Into <span class="m">IT</span></h1>
-        <p class="rm-sub">You passed the cert — or you're about to. <strong>Now what?</strong> Answer three quick questions and get the free 4-page roadmap that shows exactly what to <em>build</em> to prove you can do the job — on the laptop you already own, with software that costs nothing.</p>
+        <p class="rm-sub">You passed the cert, or you're close. <strong>Now what?</strong> Answer three quick questions to get the free 4-page roadmap showing what to <em>build</em> on the laptop you already own, using free software, to prove you can do the job.</p>
 
         <div class="rm-card">
           <div id="quizbody"><p class="rm-fine">Loading…</p></div>
         </div>
       </div>
       <div class="rm-coverwrap">
-        <img src="/roadmap/cover.jpg" alt="Build It, Break It — the hands-on IT lab manual">
+        <img src="/roadmap/cover.jpg" alt="Build It, Break It: the hands-on IT lab manual">
       </div>
     </div>
   </section>
@@ -126,14 +126,14 @@
         <h2>What to build before applying for your first IT job</h2>
         <ul class="rm-list">
           <li><strong>The mindset shift</strong><span>Why "I studied networking" loses to "I built a domain and broke it on purpose."</span></li>
-          <li><strong>Bust the cost myth</strong><span>A real home lab on the machine you own — free, legal tools only. Not a server rack.</span></li>
+          <li><strong>Bust the cost myth</strong><span>Build a real home lab on the computer you already own using free, legal software instead of buying a server rack.</span></li>
           <li><strong>Why labs beat cramming</strong><span>The instinct that makes you fast: suspect the layer beneath the symptom.</span></li>
-          <li><strong>The 18-project map</strong><span>Windows · Cloud · MSP Ops · Linux · capstones — the full build-it path on one page.</span></li>
+          <li><strong>The 18-project map</strong><span>Windows, Cloud, MSP Ops, Linux, and capstones mapped onto one page so you can see the full build order.</span></li>
           <li><strong>Turn labs into a job</strong><span>Runbooks → a public GitHub portfolio → interview stories that sound like experience.</span></li>
         </ul>
       </div>
       <div class="inside-cover">
-        <img src="/roadmap/cover.jpg" alt="The Roadmap to Break Into IT — 4-page guide" loading="lazy">
+        <img src="/roadmap/cover.jpg" alt="The Roadmap to Break Into IT (4-page guide)" loading="lazy">
       </div>
     </div>
   </section>
@@ -142,7 +142,7 @@
   <section class="rm-inside reveal" style="text-align:center">
     <div class="sh-label">// The community · free to join</div>
     <h2>You don't have to do this alone</h2>
-    <p class="rm-sub" style="margin:0.6rem auto 1.7rem">The free guide gets you started — <strong>The Break Room</strong> keeps you moving. Live study help, homelab show-and-tell, wins to celebrate, and career-changers breaking into IT right alongside you.</p>
+    <p class="rm-sub" style="margin:0.6rem auto 1.7rem">The free guide gets you started, and <strong>The Break Room</strong> keeps you moving with live study help, homelab show-and-tell, and other career-changers breaking into IT alongside you.</p>
     <a class="rm-dl" href="https://discord.gg/QKGsTZRWMx" target="_blank" rel="noopener" onclick="if(window.plausible)window.plausible('Join Break Room');" style="border-color:var(--magenta);color:var(--magenta)">Join The Break Room on Discord &rarr;</a>
   </section>
 
@@ -161,9 +161,9 @@
 (function () {
   var Q = [
     {key:'stage', q:'Where are you on the path?', opts:[
-      {t:'Just exploring — haven&rsquo;t really started', v:'explore'},
+      {t:'Just exploring, haven&rsquo;t really started yet', v:'explore'},
       {t:'Studying for the CompTIA A+ right now', v:'studying'},
-      {t:'Passed A+ (or close) — what&rsquo;s next?', v:'passed'},
+      {t:'Passed A+ (or close), figuring out what&rsquo;s next', v:'passed'},
       {t:'Already working in IT, leveling up', v:'working'}]},
     {key:'goal', q:'What are you aiming at?', opts:[
       {t:'Land my first IT job', v:'job'},
@@ -171,9 +171,9 @@
       {t:'Networking / sysadmin', v:'net'},
       {t:'Just leveling up my skills', v:'skills'}]},
     {key:'learn', q:'How do you learn best?', opts:[
-      {t:'By doing — give me labs to build and break', v:'hands'},
-      {t:'By reading — structured guides to work through', v:'read'},
-      {t:'By talking it out — 1:1 guidance', v:'talk'}]}
+      {t:'By doing: give me labs to build and break', v:'hands'},
+      {t:'By reading: structured guides to work through', v:'read'},
+      {t:'By talking it out: 1:1 guidance', v:'talk'}]}
   ];
   var step = 0, ans = {};
   var body = document.getElementById('quizbody');
@@ -193,7 +193,7 @@
     h+='<input type="email" name="email" placeholder="name@you.com" required autocomplete="email" aria-label="Email address">';
     h+='<input type="text" name="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">';
     h+='<button type="submit" id="rm-submit">Send me the roadmap &rarr;</button></form>';
-    h+='<div class="rm-fine">Free. No spam — one heads-up only if a new guide drops. Unsubscribe anytime.</div>';
+    h+='<div class="rm-fine">Free, with no spam. You will only get a note if a new guide drops, and you can unsubscribe anytime.</div>';
     h+='<div class="rm-status" id="rm-status" role="status" aria-live="polite"></div>';
     h+='<div class="rm-deliver" id="rm-deliver">';
     h+='<h3>&#10003; Here&rsquo;s your roadmap.</h3>';
